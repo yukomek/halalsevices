@@ -10,33 +10,310 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccesibilidadRouteImport } from './routes/accesibilidad'
+import { Route as ActualidadRouteImport } from './routes/actualidad'
+import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as CalidadYTrazabilidadRouteImport } from './routes/calidad-y-trazabilidad'
+import { Route as CarneHalalRouteImport } from './routes/carne-halal'
+import { Route as CertificacionHalalRouteImport } from './routes/certificacion-halal'
+import { Route as CondicionesDeUsoRouteImport } from './routes/condiciones-de-uso'
+import { Route as ConfiguracionDeCookiesRouteImport } from './routes/configuracion-de-cookies'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
+import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
+import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
+import { Route as ProductosHalalRouteImport } from './routes/productos-halal'
+import { Route as QueEsHalalRouteImport } from './routes/que-es-halal'
+import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
+import { Route as SectoresRouteImport } from './routes/sectores'
+import { Route as SolicitarInformacionRouteImport } from './routes/solicitar-informacion'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangSlugRouteImport } from './routes/$lang.$slug'
+import { Route as LangActualidadIdRouteImport } from './routes/$lang.actualidad.$id'
+import { Route as LangProductosIdRouteImport } from './routes/$lang.productos.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccesibilidadRoute = AccesibilidadRouteImport.update({
+  id: '/accesibilidad',
+  path: '/accesibilidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualidadRoute = ActualidadRouteImport.update({
+  id: '/actualidad',
+  path: '/actualidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvisoLegalRoute = AvisoLegalRouteImport.update({
+  id: '/aviso-legal',
+  path: '/aviso-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalidadYTrazabilidadRoute = CalidadYTrazabilidadRouteImport.update({
+  id: '/calidad-y-trazabilidad',
+  path: '/calidad-y-trazabilidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarneHalalRoute = CarneHalalRouteImport.update({
+  id: '/carne-halal',
+  path: '/carne-halal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificacionHalalRoute = CertificacionHalalRouteImport.update({
+  id: '/certificacion-halal',
+  path: '/certificacion-halal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CondicionesDeUsoRoute = CondicionesDeUsoRouteImport.update({
+  id: '/condiciones-de-uso',
+  path: '/condiciones-de-uso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracionDeCookiesRoute = ConfiguracionDeCookiesRouteImport.update({
+  id: '/configuracion-de-cookies',
+  path: '/configuracion-de-cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDeCookiesRoute = PoliticaDeCookiesRouteImport.update({
+  id: '/politica-de-cookies',
+  path: '/politica-de-cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
+  id: '/politica-de-privacidad',
+  path: '/politica-de-privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
+  id: '/preguntas-frecuentes',
+  path: '/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductosHalalRoute = ProductosHalalRouteImport.update({
+  id: '/productos-halal',
+  path: '/productos-halal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueEsHalalRoute = QueEsHalalRouteImport.update({
+  id: '/que-es-halal',
+  path: '/que-es-halal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuienesSomosRoute = QuienesSomosRouteImport.update({
+  id: '/quienes-somos',
+  path: '/quienes-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectoresRoute = SectoresRouteImport.update({
+  id: '/sectores',
+  path: '/sectores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolicitarInformacionRoute = SolicitarInformacionRouteImport.update({
+  id: '/solicitar-informacion',
+  path: '/solicitar-informacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/$lang/',
+  path: '/$lang/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangSlugRoute = LangSlugRouteImport.update({
+  id: '/$lang/$slug',
+  path: '/$lang/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangActualidadIdRoute = LangActualidadIdRouteImport.update({
+  id: '/$lang/actualidad/$id',
+  path: '/$lang/actualidad/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangProductosIdRoute = LangProductosIdRouteImport.update({
+  id: '/$lang/productos/$id',
+  path: '/$lang/productos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accesibilidad': typeof AccesibilidadRoute
+  '/actualidad': typeof ActualidadRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/calidad-y-trazabilidad': typeof CalidadYTrazabilidadRoute
+  '/carne-halal': typeof CarneHalalRoute
+  '/certificacion-halal': typeof CertificacionHalalRoute
+  '/condiciones-de-uso': typeof CondicionesDeUsoRoute
+  '/configuracion-de-cookies': typeof ConfiguracionDeCookiesRoute
+  '/contacto': typeof ContactoRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/productos-halal': typeof ProductosHalalRoute
+  '/que-es-halal': typeof QueEsHalalRoute
+  '/quienes-somos': typeof QuienesSomosRoute
+  '/sectores': typeof SectoresRoute
+  '/solicitar-informacion': typeof SolicitarInformacionRoute
+  '/$lang/$slug': typeof LangSlugRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/actualidad/$id': typeof LangActualidadIdRoute
+  '/$lang/productos/$id': typeof LangProductosIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accesibilidad': typeof AccesibilidadRoute
+  '/actualidad': typeof ActualidadRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/calidad-y-trazabilidad': typeof CalidadYTrazabilidadRoute
+  '/carne-halal': typeof CarneHalalRoute
+  '/certificacion-halal': typeof CertificacionHalalRoute
+  '/condiciones-de-uso': typeof CondicionesDeUsoRoute
+  '/configuracion-de-cookies': typeof ConfiguracionDeCookiesRoute
+  '/contacto': typeof ContactoRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/productos-halal': typeof ProductosHalalRoute
+  '/que-es-halal': typeof QueEsHalalRoute
+  '/quienes-somos': typeof QuienesSomosRoute
+  '/sectores': typeof SectoresRoute
+  '/solicitar-informacion': typeof SolicitarInformacionRoute
+  '/$lang/$slug': typeof LangSlugRoute
+  '/$lang': typeof LangIndexRoute
+  '/$lang/actualidad/$id': typeof LangActualidadIdRoute
+  '/$lang/productos/$id': typeof LangProductosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accesibilidad': typeof AccesibilidadRoute
+  '/actualidad': typeof ActualidadRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/calidad-y-trazabilidad': typeof CalidadYTrazabilidadRoute
+  '/carne-halal': typeof CarneHalalRoute
+  '/certificacion-halal': typeof CertificacionHalalRoute
+  '/condiciones-de-uso': typeof CondicionesDeUsoRoute
+  '/configuracion-de-cookies': typeof ConfiguracionDeCookiesRoute
+  '/contacto': typeof ContactoRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/productos-halal': typeof ProductosHalalRoute
+  '/que-es-halal': typeof QueEsHalalRoute
+  '/quienes-somos': typeof QuienesSomosRoute
+  '/sectores': typeof SectoresRoute
+  '/solicitar-informacion': typeof SolicitarInformacionRoute
+  '/$lang/$slug': typeof LangSlugRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/actualidad/$id': typeof LangActualidadIdRoute
+  '/$lang/productos/$id': typeof LangProductosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accesibilidad'
+    | '/actualidad'
+    | '/aviso-legal'
+    | '/calidad-y-trazabilidad'
+    | '/carne-halal'
+    | '/certificacion-halal'
+    | '/condiciones-de-uso'
+    | '/configuracion-de-cookies'
+    | '/contacto'
+    | '/politica-de-cookies'
+    | '/politica-de-privacidad'
+    | '/preguntas-frecuentes'
+    | '/productos-halal'
+    | '/que-es-halal'
+    | '/quienes-somos'
+    | '/sectores'
+    | '/solicitar-informacion'
+    | '/$lang/$slug'
+    | '/$lang/'
+    | '/$lang/actualidad/$id'
+    | '/$lang/productos/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accesibilidad'
+    | '/actualidad'
+    | '/aviso-legal'
+    | '/calidad-y-trazabilidad'
+    | '/carne-halal'
+    | '/certificacion-halal'
+    | '/condiciones-de-uso'
+    | '/configuracion-de-cookies'
+    | '/contacto'
+    | '/politica-de-cookies'
+    | '/politica-de-privacidad'
+    | '/preguntas-frecuentes'
+    | '/productos-halal'
+    | '/que-es-halal'
+    | '/quienes-somos'
+    | '/sectores'
+    | '/solicitar-informacion'
+    | '/$lang/$slug'
+    | '/$lang'
+    | '/$lang/actualidad/$id'
+    | '/$lang/productos/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/accesibilidad'
+    | '/actualidad'
+    | '/aviso-legal'
+    | '/calidad-y-trazabilidad'
+    | '/carne-halal'
+    | '/certificacion-halal'
+    | '/condiciones-de-uso'
+    | '/configuracion-de-cookies'
+    | '/contacto'
+    | '/politica-de-cookies'
+    | '/politica-de-privacidad'
+    | '/preguntas-frecuentes'
+    | '/productos-halal'
+    | '/que-es-halal'
+    | '/quienes-somos'
+    | '/sectores'
+    | '/solicitar-informacion'
+    | '/$lang/$slug'
+    | '/$lang/'
+    | '/$lang/actualidad/$id'
+    | '/$lang/productos/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccesibilidadRoute: typeof AccesibilidadRoute
+  ActualidadRoute: typeof ActualidadRoute
+  AvisoLegalRoute: typeof AvisoLegalRoute
+  CalidadYTrazabilidadRoute: typeof CalidadYTrazabilidadRoute
+  CarneHalalRoute: typeof CarneHalalRoute
+  CertificacionHalalRoute: typeof CertificacionHalalRoute
+  CondicionesDeUsoRoute: typeof CondicionesDeUsoRoute
+  ConfiguracionDeCookiesRoute: typeof ConfiguracionDeCookiesRoute
+  ContactoRoute: typeof ContactoRoute
+  PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
+  PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
+  PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  ProductosHalalRoute: typeof ProductosHalalRoute
+  QueEsHalalRoute: typeof QueEsHalalRoute
+  QuienesSomosRoute: typeof QuienesSomosRoute
+  SectoresRoute: typeof SectoresRoute
+  SolicitarInformacionRoute: typeof SolicitarInformacionRoute
+  LangSlugRoute: typeof LangSlugRoute
+  LangIndexRoute: typeof LangIndexRoute
+  LangActualidadIdRoute: typeof LangActualidadIdRoute
+  LangProductosIdRoute: typeof LangProductosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +325,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/accesibilidad': {
+      id: '/accesibilidad'
+      path: '/accesibilidad'
+      fullPath: '/accesibilidad'
+      preLoaderRoute: typeof AccesibilidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualidad': {
+      id: '/actualidad'
+      path: '/actualidad'
+      fullPath: '/actualidad'
+      preLoaderRoute: typeof ActualidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aviso-legal': {
+      id: '/aviso-legal'
+      path: '/aviso-legal'
+      fullPath: '/aviso-legal'
+      preLoaderRoute: typeof AvisoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calidad-y-trazabilidad': {
+      id: '/calidad-y-trazabilidad'
+      path: '/calidad-y-trazabilidad'
+      fullPath: '/calidad-y-trazabilidad'
+      preLoaderRoute: typeof CalidadYTrazabilidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carne-halal': {
+      id: '/carne-halal'
+      path: '/carne-halal'
+      fullPath: '/carne-halal'
+      preLoaderRoute: typeof CarneHalalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificacion-halal': {
+      id: '/certificacion-halal'
+      path: '/certificacion-halal'
+      fullPath: '/certificacion-halal'
+      preLoaderRoute: typeof CertificacionHalalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/condiciones-de-uso': {
+      id: '/condiciones-de-uso'
+      path: '/condiciones-de-uso'
+      fullPath: '/condiciones-de-uso'
+      preLoaderRoute: typeof CondicionesDeUsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracion-de-cookies': {
+      id: '/configuracion-de-cookies'
+      path: '/configuracion-de-cookies'
+      fullPath: '/configuracion-de-cookies'
+      preLoaderRoute: typeof ConfiguracionDeCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-cookies': {
+      id: '/politica-de-cookies'
+      path: '/politica-de-cookies'
+      fullPath: '/politica-de-cookies'
+      preLoaderRoute: typeof PoliticaDeCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-privacidad': {
+      id: '/politica-de-privacidad'
+      path: '/politica-de-privacidad'
+      fullPath: '/politica-de-privacidad'
+      preLoaderRoute: typeof PoliticaDePrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preguntas-frecuentes': {
+      id: '/preguntas-frecuentes'
+      path: '/preguntas-frecuentes'
+      fullPath: '/preguntas-frecuentes'
+      preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/productos-halal': {
+      id: '/productos-halal'
+      path: '/productos-halal'
+      fullPath: '/productos-halal'
+      preLoaderRoute: typeof ProductosHalalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/que-es-halal': {
+      id: '/que-es-halal'
+      path: '/que-es-halal'
+      fullPath: '/que-es-halal'
+      preLoaderRoute: typeof QueEsHalalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quienes-somos': {
+      id: '/quienes-somos'
+      path: '/quienes-somos'
+      fullPath: '/quienes-somos'
+      preLoaderRoute: typeof QuienesSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectores': {
+      id: '/sectores'
+      path: '/sectores'
+      fullPath: '/sectores'
+      preLoaderRoute: typeof SectoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solicitar-informacion': {
+      id: '/solicitar-informacion'
+      path: '/solicitar-informacion'
+      fullPath: '/solicitar-informacion'
+      preLoaderRoute: typeof SolicitarInformacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/$lang'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/$slug': {
+      id: '/$lang/$slug'
+      path: '/$lang/$slug'
+      fullPath: '/$lang/$slug'
+      preLoaderRoute: typeof LangSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/actualidad/$id': {
+      id: '/$lang/actualidad/$id'
+      path: '/$lang/actualidad/$id'
+      fullPath: '/$lang/actualidad/$id'
+      preLoaderRoute: typeof LangActualidadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/productos/$id': {
+      id: '/$lang/productos/$id'
+      path: '/$lang/productos/$id'
+      fullPath: '/$lang/productos/$id'
+      preLoaderRoute: typeof LangProductosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccesibilidadRoute: AccesibilidadRoute,
+  ActualidadRoute: ActualidadRoute,
+  AvisoLegalRoute: AvisoLegalRoute,
+  CalidadYTrazabilidadRoute: CalidadYTrazabilidadRoute,
+  CarneHalalRoute: CarneHalalRoute,
+  CertificacionHalalRoute: CertificacionHalalRoute,
+  CondicionesDeUsoRoute: CondicionesDeUsoRoute,
+  ConfiguracionDeCookiesRoute: ConfiguracionDeCookiesRoute,
+  ContactoRoute: ContactoRoute,
+  PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
+  PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
+  PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  ProductosHalalRoute: ProductosHalalRoute,
+  QueEsHalalRoute: QueEsHalalRoute,
+  QuienesSomosRoute: QuienesSomosRoute,
+  SectoresRoute: SectoresRoute,
+  SolicitarInformacionRoute: SolicitarInformacionRoute,
+  LangSlugRoute: LangSlugRoute,
+  LangIndexRoute: LangIndexRoute,
+  LangActualidadIdRoute: LangActualidadIdRoute,
+  LangProductosIdRoute: LangProductosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
