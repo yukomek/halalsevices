@@ -1,2 +1,15 @@
 import { z } from 'zod';
-export const inquirySchema = z.object({name:z.string().trim().min(2).max(100),email:z.email().max(255),kind:z.enum(['contact','commercial','subscription']),language:z.enum(['es','fr','en']),company:z.string().max(150),phone:z.string().max(30),country:z.string().max(100),subject:z.string().max(150),message:z.string().trim().min(5).max(3000),business:z.string().max(100),products:z.string().max(300),volume:z.string().max(100),consent:z.literal(true),website:z.string().max(0),startedAt:z.number()});
+const opt = (max: number) => z.string().trim().max(max).default('');
+export const inquirySchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.email().max(255),
+  kind: z.enum(['contact', 'certification', 'subscription']),
+  language: z.enum(['es', 'fr', 'en']),
+  company: opt(150), phone: opt(30), country: opt(100), subject: opt(150),
+  message: z.string().trim().min(5).max(3000),
+  address: opt(300), activity: opt(100), certType: opt(150), products: opt(500), workers: opt(30), description: opt(2000),
+  consent: z.literal(true),
+  website: z.string().max(0),
+  startedAt: z.number(),
+});
+export type InquiryInput = z.input<typeof inquirySchema>;
