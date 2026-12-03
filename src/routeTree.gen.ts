@@ -20,10 +20,12 @@ import { Route as CertificacionCarneHalalRouteImport } from './routes/certificac
 import { Route as CertificacionHalalRouteImport } from './routes/certificacion-halal'
 import { Route as CondicionesDeUsoRouteImport } from './routes/condiciones-de-uso'
 import { Route as ConfiguracionDeCookiesRouteImport } from './routes/configuracion-de-cookies'
+import { Route as ConsultarCertificadoRouteImport } from './routes/consultar-certificado'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
+import { Route as ProcesoDeCertificacionRouteImport } from './routes/proceso-de-certificacion'
 import { Route as ProcesoDeInspeccionRouteImport } from './routes/proceso-de-inspeccion'
 import { Route as ProductosHalalRouteImport } from './routes/productos-halal'
 import { Route as QueEsHalalRouteImport } from './routes/que-es-halal'
@@ -91,6 +93,11 @@ const ConfiguracionDeCookiesRoute = ConfiguracionDeCookiesRouteImport.update({
   path: '/configuracion-de-cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultarCertificadoRoute = ConsultarCertificadoRouteImport.update({
+  id: '/consultar-certificado',
+  path: '/consultar-certificado',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactoRoute = ContactoRouteImport.update({
   id: '/contacto',
   path: '/contacto',
@@ -109,6 +116,11 @@ const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
 const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
   id: '/preguntas-frecuentes',
   path: '/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProcesoDeCertificacionRoute = ProcesoDeCertificacionRouteImport.update({
+  id: '/proceso-de-certificacion',
+  path: '/proceso-de-certificacion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProcesoDeInspeccionRoute = ProcesoDeInspeccionRouteImport.update({
@@ -179,10 +191,12 @@ export interface FileRoutesByFullPath {
   '/certificacion-halal': typeof CertificacionHalalRoute
   '/condiciones-de-uso': typeof CondicionesDeUsoRoute
   '/configuracion-de-cookies': typeof ConfiguracionDeCookiesRoute
+  '/consultar-certificado': typeof ConsultarCertificadoRoute
   '/contacto': typeof ContactoRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/proceso-de-certificacion': typeof ProcesoDeCertificacionRoute
   '/proceso-de-inspeccion': typeof ProcesoDeInspeccionRoute
   '/productos-halal': typeof ProductosHalalRoute
   '/que-es-halal': typeof QueEsHalalRoute
@@ -207,10 +221,12 @@ export interface FileRoutesByTo {
   '/certificacion-halal': typeof CertificacionHalalRoute
   '/condiciones-de-uso': typeof CondicionesDeUsoRoute
   '/configuracion-de-cookies': typeof ConfiguracionDeCookiesRoute
+  '/consultar-certificado': typeof ConsultarCertificadoRoute
   '/contacto': typeof ContactoRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/proceso-de-certificacion': typeof ProcesoDeCertificacionRoute
   '/proceso-de-inspeccion': typeof ProcesoDeInspeccionRoute
   '/productos-halal': typeof ProductosHalalRoute
   '/que-es-halal': typeof QueEsHalalRoute
@@ -236,10 +252,12 @@ export interface FileRoutesById {
   '/certificacion-halal': typeof CertificacionHalalRoute
   '/condiciones-de-uso': typeof CondicionesDeUsoRoute
   '/configuracion-de-cookies': typeof ConfiguracionDeCookiesRoute
+  '/consultar-certificado': typeof ConsultarCertificadoRoute
   '/contacto': typeof ContactoRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/proceso-de-certificacion': typeof ProcesoDeCertificacionRoute
   '/proceso-de-inspeccion': typeof ProcesoDeInspeccionRoute
   '/productos-halal': typeof ProductosHalalRoute
   '/que-es-halal': typeof QueEsHalalRoute
@@ -266,10 +284,12 @@ export interface FileRouteTypes {
     | '/certificacion-halal'
     | '/condiciones-de-uso'
     | '/configuracion-de-cookies'
+    | '/consultar-certificado'
     | '/contacto'
     | '/politica-de-cookies'
     | '/politica-de-privacidad'
     | '/preguntas-frecuentes'
+    | '/proceso-de-certificacion'
     | '/proceso-de-inspeccion'
     | '/productos-halal'
     | '/que-es-halal'
@@ -294,10 +314,12 @@ export interface FileRouteTypes {
     | '/certificacion-halal'
     | '/condiciones-de-uso'
     | '/configuracion-de-cookies'
+    | '/consultar-certificado'
     | '/contacto'
     | '/politica-de-cookies'
     | '/politica-de-privacidad'
     | '/preguntas-frecuentes'
+    | '/proceso-de-certificacion'
     | '/proceso-de-inspeccion'
     | '/productos-halal'
     | '/que-es-halal'
@@ -322,10 +344,12 @@ export interface FileRouteTypes {
     | '/certificacion-halal'
     | '/condiciones-de-uso'
     | '/configuracion-de-cookies'
+    | '/consultar-certificado'
     | '/contacto'
     | '/politica-de-cookies'
     | '/politica-de-privacidad'
     | '/preguntas-frecuentes'
+    | '/proceso-de-certificacion'
     | '/proceso-de-inspeccion'
     | '/productos-halal'
     | '/que-es-halal'
@@ -351,10 +375,12 @@ export interface RootRouteChildren {
   CertificacionHalalRoute: typeof CertificacionHalalRoute
   CondicionesDeUsoRoute: typeof CondicionesDeUsoRoute
   ConfiguracionDeCookiesRoute: typeof ConfiguracionDeCookiesRoute
+  ConsultarCertificadoRoute: typeof ConsultarCertificadoRoute
   ContactoRoute: typeof ContactoRoute
   PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  ProcesoDeCertificacionRoute: typeof ProcesoDeCertificacionRoute
   ProcesoDeInspeccionRoute: typeof ProcesoDeInspeccionRoute
   ProductosHalalRoute: typeof ProductosHalalRoute
   QueEsHalalRoute: typeof QueEsHalalRoute
@@ -447,6 +473,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfiguracionDeCookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consultar-certificado': {
+      id: '/consultar-certificado'
+      path: '/consultar-certificado'
+      fullPath: '/consultar-certificado'
+      preLoaderRoute: typeof ConsultarCertificadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contacto': {
       id: '/contacto'
       path: '/contacto'
@@ -473,6 +506,13 @@ declare module '@tanstack/react-router' {
       path: '/preguntas-frecuentes'
       fullPath: '/preguntas-frecuentes'
       preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proceso-de-certificacion': {
+      id: '/proceso-de-certificacion'
+      path: '/proceso-de-certificacion'
+      fullPath: '/proceso-de-certificacion'
+      preLoaderRoute: typeof ProcesoDeCertificacionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proceso-de-inspeccion': {
@@ -567,10 +607,12 @@ const rootRouteChildren: RootRouteChildren = {
   CertificacionHalalRoute: CertificacionHalalRoute,
   CondicionesDeUsoRoute: CondicionesDeUsoRoute,
   ConfiguracionDeCookiesRoute: ConfiguracionDeCookiesRoute,
+  ConsultarCertificadoRoute: ConsultarCertificadoRoute,
   ContactoRoute: ContactoRoute,
   PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  ProcesoDeCertificacionRoute: ProcesoDeCertificacionRoute,
   ProcesoDeInspeccionRoute: ProcesoDeInspeccionRoute,
   ProductosHalalRoute: ProductosHalalRoute,
   QueEsHalalRoute: QueEsHalalRoute,

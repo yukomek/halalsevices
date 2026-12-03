@@ -2,14 +2,54 @@ import { createServerFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
-import { inquirySchema } from './nour-schemas';
+import { certificateSearchSchema, inquirySchema } from './nour-schemas';
+
+function createPublicSupabase() {
+  const key = process.env['SUPABASE_PUBLISHABLE_KEY']!;
+  return createClient<Database>(process.env['SUPABASE_URL']!, key, {
+    auth: { persistSession: false },
+    global: {
+      fetch: (input, init) => {
+        const h = new Headers(init?.headers);
+        if (key.startsWith('sb_') && h.get('Authorization') === `Bearer ${key}`) h.delete('Authorization');
+        h.set('apikey', key);
+        return fetch(input, { ...init, headers: h });
+      },
+    },
+  });
+}
+
 export const getPublicContent = createServerFn({method:'GET'}).handler(async()=>{
- const key=process.env['SUPABASE_PUBLISHABLE_KEY']!;
- const client=createClient<Database>(process.env['SUPABASE_URL']!,key,{auth:{persistSession:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);if(key.startsWith('sb_')&&h.get('Authorization')===`Bearer ${key}`)h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
+ const client = createPublicSupabase();
  const [settings,products,articles]=await Promise.all([client.from('site_settings').select('*').eq('id',1).single(),client.from('products').select('*').eq('published',true).order('created_at',{ascending:false}).limit(100),client.from('articles').select('*').eq('published',true).order('created_at',{ascending:false}).limit(100)]);
  if(settings.error||products.error||articles.error)throw new Error('Content unavailable');
  return {settings:settings.data,products:products.data??[],articles:articles.data??[]};
 });
+
+export const searchCertificates = createServerFn({ method: 'POST' })
+  .inputValidator(certificateSearchSchema)
+  .handler(async ({ data }) => {
+    const certNum = data.certificateNumber.trim();
+    const company = data.companyName.trim();
+    const product = data.product.trim();
+    if (!certNum && company.length < 4 && !product) {
+      return { results: [], error: 'empty_query' as const };
+    }
+    const client = createPublicSupabase();
+    let query = client
+      .from('halal_certificates')
+      .select('id, certificate_number, company_name, product_name, product_category, facility_name, issue_date, expiry_date, next_audit_date, certification_standard, issuing_body, certification_status, certificate_pdf_url, public_notes')
+      .eq('is_public', true)
+      .order('expiry_date', { ascending: false })
+      .limit(50);
+    if (certNum) query = query.eq('certificate_number', certNum);
+    if (company.length >= 4) query = query.ilike('company_name', `%${company}%`);
+    if (product) query = query.or(`product_name.ilike.%${product}%,product_category.ilike.%${product}%`);
+    const { data: rows, error } = await query;
+    if (error) return { results: [], error: 'service_unavailable' as const };
+    return { results: rows ?? [], error: null };
+  });
+
 export const submitInquiry = createServerFn({method:'POST'}).inputValidator(inquirySchema).handler(async({data})=>{
  if(Date.now()-data.startedAt<2000||data.startedAt>Date.now())throw new Error('Invalid submission');
  const req=getRequest(); const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new Error('Invalid origin');

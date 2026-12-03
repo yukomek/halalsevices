@@ -45,6 +45,109 @@ export type Database = {
         }
         Relationships: []
       }
+      halal_certificate_history: {
+        Row: {
+          action: string
+          certificate_id: string
+          changed_by: string | null
+          changes: NonNullable<Json>
+          created_at: string
+          id: string
+          new_status: string | null
+          previous_status: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          certificate_id: string
+          changed_by?: string | null
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          new_status?: string | null
+          previous_status?: string | null
+        }
+        Update: {
+          action?: string
+          certificate_id?: string
+          changed_by?: string | null
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          new_status?: string | null
+          previous_status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "halal_certificate_history_certificate_id_fkey"
+            columns: ["certificate_id"]
+            isOneToOne: false
+            referencedRelation: "halal_certificates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      halal_certificates: {
+        Row: {
+          certificate_number: string
+          certificate_pdf_url: string
+          certification_standard: string
+          certification_status: string
+          company_name: string
+          created_at: string
+          expiry_date: string | null
+          facility_name: string
+          id: string
+          is_public: boolean
+          issue_date: string | null
+          issuing_body: string
+          next_audit_date: string | null
+          product_category: string
+          product_name: string
+          public_notes: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_number: string
+          certificate_pdf_url?: string
+          certification_standard?: string
+          certification_status?: string
+          company_name: string
+          created_at?: string
+          expiry_date?: string | null
+          facility_name?: string
+          id?: string
+          is_public?: boolean
+          issue_date?: string | null
+          issuing_body?: string
+          next_audit_date?: string | null
+          product_category?: string
+          product_name?: string
+          public_notes?: string
+          updated_at?: string
+        }
+        Update: {
+          certificate_number?: string
+          certificate_pdf_url?: string
+          certification_standard?: string
+          certification_status?: string
+          company_name?: string
+          created_at?: string
+          expiry_date?: string | null
+          facility_name?: string
+          id?: string
+          is_public?: boolean
+          issue_date?: string | null
+          issuing_body?: string
+          next_audit_date?: string | null
+          product_category?: string
+          product_name?: string
+          public_notes?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       inquiries: {
         Row: {
           created_at: string

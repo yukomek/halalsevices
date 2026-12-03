@@ -13,3 +13,10 @@ export const inquirySchema = z.object({
   startedAt: z.number(),
 });
 export type InquiryInput = z.input<typeof inquirySchema>;
+
+export const certificateSearchSchema = z.object({
+  certificateNumber: z.string().trim().max(80).default(''),
+  companyName: z.string().trim().max(150).default(''),
+  product: z.string().trim().max(150).default(''),
+});
+export type CertificateSearchInput = z.input<typeof certificateSearchSchema>;

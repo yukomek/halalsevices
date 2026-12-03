@@ -8,6 +8,13 @@
       "when": 1796122309357,
       "tag": "0000_nour_corporate",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796291832717,
+      "tag": "0001_create_halal_certificates",
+      "breakpoints": true
     }
   ]
 }
