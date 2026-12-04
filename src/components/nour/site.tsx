@@ -303,7 +303,7 @@ export function Home({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="hero-split-media">
-            <img src={inspectorHero} alt={t.titles.services} width={1312} height={1200} className="hero-split-photo" fetchPriority="high" />
+            <img src={inspectorHero} alt={t.titles.services} width={1312} height={1199} className="hero-split-photo" fetchPriority="high" />
           </div>
         </div>
       </section>
@@ -655,7 +655,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'meat' && (
             <>
-              <img src={inspectorAudit} alt={t.titles.meat} width={1312} height={1200} className="full-photo" loading="lazy" />
+              <img src={inspectorAudit} alt={t.titles.meat} width={1312} height={1199} className="full-photo" loading="lazy" />
               <BlockGrid blocks={t.pages.meat ?? []} />
               <div className="mt-14">
                 <h2 className="font-display text-4xl mb-8">{t.titles.scopes}</h2>
