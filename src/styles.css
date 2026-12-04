@@ -236,6 +236,8 @@
 
 @media(max-width:1000px){.header-actions{display:none}.hero-split-grid{grid-template-columns:1fr;gap:32px}.hero-split-copy h1{font-size:44px}.hero-split-photo{height:320px}.cert-form-grid,.cert-card-meta,.process-home-grid,.process-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.home-hero-split{padding-block:40px}.hero-split-copy h1{font-size:36px}.hero-split-photo{height:240px}.cert-form-grid,.cert-card-meta,.process-home-grid,.process-grid{grid-template-columns:1fr}.assistant-question-row{flex-direction:column}.assistant-card{padding:20px}}
+.halal-symbol .halal-seal-stamp { width: 220px; height: 220px; stroke-width: initial; }
+.halal-seal-stamp { display: block; max-width: 100%; height: auto; filter: drop-shadow(0 8px 24px oklch(0.1 0.02 160 / 28%)); }
 body { font-family: var(--font-sans); letter-spacing: 0; }
 h1,h2,h3 { letter-spacing:0; } h1,h2 { font-family:var(--font-display); font-weight:500; }
 .container-nour { width:min(1280px, calc(100% - 112px)); margin-inline:auto; }
