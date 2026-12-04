@@ -20,3 +20,10 @@ export const certificateSearchSchema = z.object({
   product: z.string().trim().max(150).default(''),
 });
 export type CertificateSearchInput = z.input<typeof certificateSearchSchema>;
+
+export const assistantQuestionSchema = z.object({
+  question: z.string().trim().min(3).max(600),
+  language: z.enum(['es', 'fr', 'en']),
+  certificateNumber: z.string().trim().max(80).default(''),
+});
+export type AssistantQuestionInput = z.input<typeof assistantQuestionSchema>;

@@ -1,8 +1,9 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
 import { createClient } from '@supabase/supabase-js';
+import { GatewayError, streamResponse } from '@lovable.dev/ai-gateway';
 import type { Database } from '@/integrations/supabase/types';
-import { certificateSearchSchema, inquirySchema } from './nour-schemas';
+import { assistantQuestionSchema, certificateSearchSchema, inquirySchema } from './nour-schemas';
 
 function createPublicSupabase() {
   const key = process.env['SUPABASE_PUBLISHABLE_KEY']!;
@@ -48,6 +49,87 @@ export const searchCertificates = createServerFn({ method: 'POST' })
     const { data: rows, error } = await query;
     if (error) return { results: [], error: 'service_unavailable' as const };
     return { results: rows ?? [], error: null };
+  });
+
+const PROCESS_STAGES_CONTEXT = `
+NOUR HALAL FOODS — Entidad especializada en inspección, control, auditoría, evaluación de conformidad y certificación Halal para la industria alimentaria, mataderos y sector cárnico. NO vende ni distribuye carne ni alimentos.
+Contacto oficial WhatsApp: +34 606 862 041.
+
+Las 8 fases oficiales del proceso de certificación Halal:
+1. Solicitud: La empresa interesada contacta con NOUR HALAL FOODS y solicita iniciar el proceso de certificación Halal.
+2. Revisión documental: Revisamos la documentación de la empresa, los ingredientes, las materias primas y los procedimientos relacionados con la actividad.
+3. Planificación de la inspección: Organizamos la inspección y establecemos los aspectos que deben verificarse según el alcance solicitado.
+4. Inspección de las instalaciones: Visitamos las instalaciones para comprobar los espacios, equipos, condiciones de trabajo y procedimientos aplicables.
+5. Control de los procesos: Verificamos que los procesos, la manipulación, la separación de productos y los controles cumplen los requisitos Halal aplicables.
+6. Evaluación y resultados: Analizamos los resultados de la inspección y evaluamos las evidencias obtenidas. Cuando corresponda, se gestionan las no conformidades detectadas.
+7. Decisión y certificación: El responsable competente toma la decisión de certificación. Si se cumplen todos los requisitos, se emite el correspondiente certificado Halal.
+8. Seguimiento y renovación: Se realizan las actividades de seguimiento y las revisiones previstas para comprobar que se mantienen las condiciones de certificación.
+
+Estados posibles de un certificado en el registro público:
+- vigente (verde): Certificado vigente.
+- pendiente / en seguimiento (naranja): Certificado pendiente de revisión o sujeto a seguimiento.
+- suspendido / retirado / caducado (rojo): Certificado suspendido, retirado o caducado.
+- no disponible (gris): Sin información pública suficiente.
+`;
+
+export const askCertificationAssistant = createServerFn({ method: 'POST' })
+  .inputValidator(assistantQuestionSchema)
+  .handler(async ({ data }) => {
+    const client = createPublicSupabase();
+    const certNum = data.certificateNumber.trim();
+    let certQuery = client
+      .from('halal_certificates')
+      .select('certificate_number, company_name, product_name, product_category, facility_name, issue_date, expiry_date, next_audit_date, certification_standard, issuing_body, certification_status, public_notes')
+      .eq('is_public', true)
+      .order('expiry_date', { ascending: false })
+      .limit(20);
+    if (certNum) {
+      certQuery = certQuery.eq('certificate_number', certNum);
+    }
+    const { data: certs } = await certQuery;
+    const certsContext =
+      certs && certs.length > 0
+        ? JSON.stringify(certs, null, 2)
+        : 'No hay certificados públicos registrados actualmente en la base de datos.';
+
+    const langName = data.language === 'fr' ? 'francés' : data.language === 'en' ? 'inglés' : 'español';
+    const instructions = [
+      `Eres el asistente técnico oficial de NOUR HALAL FOODS. Responde siempre en ${langName}, con tono profesional, claro y conciso.`,
+      'Basa tus respuestas EXCLUSIVAMENTE en el contexto proporcionado sobre las 8 fases del proceso de certificación y los certificados públicos devueltos por la base de datos.',
+      'REGLA ESTRICTA: Nunca inventes números de certificado, empresas certificadas, fechas ni acreditaciones. Si el visitante pregunta por un certificado que no aparece en los registros públicos proporcionados, indica claramente que no consta en el registro público actual y sugiere verificar el número o contactar con NOUR HALAL FOODS (+34 606 862 041 o mediante el formulario de contacto).',
+      'Recuerda que NOUR HALAL FOODS es una entidad de inspección, control y certificación Halal; no vende ni comercializa carne ni productos alimentarios.',
+      PROCESS_STAGES_CONTEXT,
+      `Registros públicos de certificados disponibles:\n${certsContext}`,
+    ].join('\n\n');
+
+    try {
+      const stream = await streamResponse({
+        model: 'openai/gpt-6.1-sol',
+        instructions,
+        input: certNum
+          ? `Consulta sobre el certificado "${certNum}": ${data.question}`
+          : data.question,
+      });
+
+      let answer = '';
+      for await (const event of stream) {
+        if (event.type === 'response.output_text.delta' && typeof event.delta === 'string') {
+          answer += event.delta;
+        }
+      }
+
+      return {
+        answer: answer.trim(),
+        error: answer.trim() ? null : ('empty_response' as const),
+      };
+    } catch (err) {
+      if (err instanceof GatewayError) {
+        console.error('AI Gateway error:', err.code, err.httpStatus, err.ids);
+      } else {
+        console.error('Assistant unexpected error:', err);
+      }
+      return { answer: '', error: 'assistant_unavailable' as const };
+    }
   });
 
 export const submitInquiry = createServerFn({method:'POST'}).inputValidator(inquirySchema).handler(async({data})=>{
