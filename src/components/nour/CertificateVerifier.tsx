@@ -42,7 +42,7 @@ const uiText = {
     serviceError: 'El servicio de consulta no está disponible en este momento. Inténtalo de nuevo más tarde.',
     emptyTitle: 'No se ha encontrado ningún certificado que coincida con los datos introducidos',
     emptyText: 'Comprueba el número de certificado o los datos de búsqueda. Si necesitas ayuda para verificar un certificado, contacta con nuestro equipo.',
-    contactBtn: 'Contactar con NOUR HALAL FOODS',
+    contactBtn: 'Contactar con HALAL SERVICES',
     fields: {
       number: 'Número de certificado',
       issue: 'Fecha de emisión',
@@ -80,7 +80,7 @@ const uiText = {
     serviceError: 'Le service de vérification est momentanément indisponible. Veuillez réessayer ultérieurement.',
     emptyTitle: 'Aucun certificat ne correspond aux données saisies',
     emptyText: "Vérifiez le numéro de certificat ou les critères de recherche. Si vous avez besoin d'aide pour vérifier un certificat, contactez notre équipe.",
-    contactBtn: 'Contacter NOUR HALAL FOODS',
+    contactBtn: 'Contacter HALAL SERVICES',
     fields: {
       number: 'Numéro de certificat',
       issue: "Date d'émission",
@@ -118,7 +118,7 @@ const uiText = {
     serviceError: 'The verification service is currently unavailable. Please try again later.',
     emptyTitle: 'No certificate was found matching the details entered',
     emptyText: 'Check the certificate number or search details. If you need help verifying a certificate, please contact our team.',
-    contactBtn: 'Contact NOUR HALAL FOODS',
+    contactBtn: 'Contact HALAL SERVICES',
     fields: {
       number: 'Certificate number',
       issue: 'Issue date',
@@ -311,7 +311,7 @@ export function CertificateVerifier({ lang }: { lang: Lang }) {
                   {cert.certification_standard && (
                     <div><span><Award size={14} />{t.fields.standard}</span><strong>{cert.certification_standard}</strong></div>
                   )}
-                  <div><span><ShieldCheck size={14} />{t.fields.issuer}</span><strong>{cert.issuing_body || 'NOUR HALAL FOODS'}</strong></div>
+                  <div><span><ShieldCheck size={14} />{t.fields.issuer}</span><strong>{cert.issuing_body || 'HALAL SERVICES'}</strong></div>
                 </div>
 
                 {cert.public_notes && (

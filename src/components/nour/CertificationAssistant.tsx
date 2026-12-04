@@ -174,7 +174,7 @@ export function CertificationAssistant({ lang, initialCertNumber = '' }: { lang:
         <div className="assistant-answer" role="region" aria-live="polite">
           <div className="assistant-answer-badge">
             <ShieldCheck size={15} />
-            <span>NOUR HALAL FOODS</span>
+            <span>HALAL SERVICES</span>
           </div>
           <div className="whitespace-pre-line">{answer}</div>
           <div className="assistant-answer-links">

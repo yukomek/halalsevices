@@ -8,7 +8,7 @@ const sealSubtitle: Record<Lang, string> = {
 
 export function HalalSeal({ lang, compact = false }: { lang: Lang; compact?: boolean }) {
   return (
-    <div className={`halal-seal ${compact ? 'halal-seal-compact' : ''}`} aria-label="NOUR HALAL FOODS — حلال HALAL">
+    <div className={`halal-seal ${compact ? 'halal-seal-compact' : ''}`} aria-label="HALAL SERVICES — حلال HALAL">
       <div className="halal-seal-emblem" aria-hidden="true">
         <svg viewBox="0 0 120 120" className="halal-seal-svg">
           <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2.5" opacity="0.7" />
@@ -21,7 +21,7 @@ export function HalalSeal({ lang, compact = false }: { lang: Lang; compact?: boo
         </div>
       </div>
       <div className="halal-seal-meta">
-        <span className="halal-seal-brand">NOUR HALAL FOODS</span>
+        <span className="halal-seal-brand">HALAL SERVICES</span>
         <span className="halal-seal-sub">{sealSubtitle[lang]}</span>
       </div>
     </div>

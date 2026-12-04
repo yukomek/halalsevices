@@ -41,7 +41,7 @@ const processData: Record<Lang, {
       { title: 'Certificación y seguimiento', text: 'Decisión favorable, emisión del certificado y auditorías periódicas.' },
     ],
     steps: [
-      { title: 'Solicitud', text: 'La empresa interesada contacta con NOUR HALAL FOODS y solicita iniciar el proceso de certificación Halal.' },
+      { title: 'Solicitud', text: 'La empresa interesada contacta con HALAL SERVICES y solicita iniciar el proceso de certificación Halal.' },
       { title: 'Revisión documental', text: 'Revisamos la documentación de la empresa, los ingredientes, las materias primas y los procedimientos relacionados con la actividad.' },
       { title: 'Planificación de la inspección', text: 'Organizamos la inspección y establecemos los aspectos que deben verificarse según el alcance solicitado.' },
       { title: 'Inspección de las instalaciones', text: 'Visitamos las instalaciones para comprobar los espacios, equipos, condiciones de trabajo y procedimientos aplicables.' },
@@ -65,7 +65,7 @@ const processData: Record<Lang, {
       { title: 'Certification et suivi', text: 'Décision favorable, émission du certificat et audits de suivi périodiques.' },
     ],
     steps: [
-      { title: 'Demande', text: "L'entreprise intéressée contacte NOUR HALAL FOODS et demande l'ouverture du processus de certification Halal." },
+      { title: 'Demande', text: "L'entreprise intéressée contacte HALAL SERVICES et demande l'ouverture du processus de certification Halal." },
       { title: 'Revue documentaire', text: "Nous examinons les documents de l'entreprise, les ingrédients, les matières premières et les procédures liées à l'activité." },
       { title: "Planification de l'inspection", text: "Nous organisons l'inspection et définissons les points à vérifier selon le périmètre demandé." },
       { title: 'Inspection des installations', text: 'Nous visitons les installations pour vérifier les locaux, équipements, conditions de travail et procédures applicables.' },
@@ -89,7 +89,7 @@ const processData: Record<Lang, {
       { title: 'Certification & surveillance', text: 'Favorable decision, certificate issuance, and scheduled follow-up audits.' },
     ],
     steps: [
-      { title: 'Application', text: 'The interested company contacts NOUR HALAL FOODS and requests to begin the Halal certification process.' },
+      { title: 'Application', text: 'The interested company contacts HALAL SERVICES and requests to begin the Halal certification process.' },
       { title: 'Document review', text: 'We review company documentation, ingredients, raw materials, and procedures related to the activity.' },
       { title: 'Inspection planning', text: 'We organize the inspection and define the aspects to be verified according to the requested scope.' },
       { title: 'Facility inspection', text: 'We visit the facilities to inspect spaces, equipment, working conditions, and applicable procedures.' },

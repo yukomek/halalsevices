@@ -52,11 +52,11 @@ export const searchCertificates = createServerFn({ method: 'POST' })
   });
 
 const PROCESS_STAGES_CONTEXT = `
-NOUR HALAL FOODS — Entidad especializada en inspección, control, auditoría, evaluación de conformidad y certificación Halal para la industria alimentaria, mataderos y sector cárnico. NO vende ni distribuye carne ni alimentos.
+HALAL SERVICES — Entidad especializada en inspección, control, auditoría, evaluación de conformidad y certificación Halal para la industria alimentaria, mataderos y sector cárnico. NO vende ni distribuye carne ni alimentos.
 Contacto oficial WhatsApp: +34 606 862 041.
 
 Las 8 fases oficiales del proceso de certificación Halal:
-1. Solicitud: La empresa interesada contacta con NOUR HALAL FOODS y solicita iniciar el proceso de certificación Halal.
+1. Solicitud: La empresa interesada contacta con HALAL SERVICES y solicita iniciar el proceso de certificación Halal.
 2. Revisión documental: Revisamos la documentación de la empresa, los ingredientes, las materias primas y los procedimientos relacionados con la actividad.
 3. Planificación de la inspección: Organizamos la inspección y establecemos los aspectos que deben verificarse según el alcance solicitado.
 4. Inspección de las instalaciones: Visitamos las instalaciones para comprobar los espacios, equipos, condiciones de trabajo y procedimientos aplicables.
@@ -94,10 +94,10 @@ export const askCertificationAssistant = createServerFn({ method: 'POST' })
 
     const langName = data.language === 'fr' ? 'francés' : data.language === 'en' ? 'inglés' : 'español';
     const instructions = [
-      `Eres el asistente técnico oficial de NOUR HALAL FOODS. Responde siempre en ${langName}, con tono profesional, claro y conciso.`,
+      `Eres el asistente técnico oficial de HALAL SERVICES. Responde siempre en ${langName}, con tono profesional, claro y conciso.`,
       'Basa tus respuestas EXCLUSIVAMENTE en el contexto proporcionado sobre las 8 fases del proceso de certificación y los certificados públicos devueltos por la base de datos.',
-      'REGLA ESTRICTA: Nunca inventes números de certificado, empresas certificadas, fechas ni acreditaciones. Si el visitante pregunta por un certificado que no aparece en los registros públicos proporcionados, indica claramente que no consta en el registro público actual y sugiere verificar el número o contactar con NOUR HALAL FOODS (+34 606 862 041 o mediante el formulario de contacto).',
-      'Recuerda que NOUR HALAL FOODS es una entidad de inspección, control y certificación Halal; no vende ni comercializa carne ni productos alimentarios.',
+      'REGLA ESTRICTA: Nunca inventes números de certificado, empresas certificadas, fechas ni acreditaciones. Si el visitante pregunta por un certificado que no aparece en los registros públicos proporcionados, indica claramente que no consta en el registro público actual y sugiere verificar el número o contactar con HALAL SERVICES (+34 606 862 041 o mediante el formulario de contacto).',
+      'Recuerda que HALAL SERVICES es una entidad de inspección, control y certificación Halal; no vende ni comercializa carne ni productos alimentarios.',
       PROCESS_STAGES_CONTEXT,
       `Registros públicos de certificados disponibles:\n${certsContext}`,
     ].join('\n\n');

@@ -2,7 +2,7 @@ import { copy, pagePath, type Lang, type PageKey } from './nour-content';
 
 export function pageHead(lang: Lang, page?: PageKey) {
   const t = copy[lang];
-  const title = `${page ? t.titles[page] : t.slogan} | NOUR HALAL FOODS`;
+  const title = `${page ? t.titles[page] : t.slogan} | HALAL SERVICES`;
   const description = (page ? t.intros[page] : undefined) ?? t.intro;
   return {
     meta: [

@@ -14,11 +14,11 @@ export const Route = createFileRoute('/$lang/actualidad/$id')({
   head: ({ loaderData, params }) => {
     const value = loaderData?.translations;
     const tx = value && typeof value === 'object' && !Array.isArray(value) ? value[params.lang] : null;
-    const title = tx && typeof tx === 'object' && !Array.isArray(tx) && typeof tx['name'] === 'string' ? tx['name'] : 'NOUR HALAL FOODS';
+    const title = tx && typeof tx === 'object' && !Array.isArray(tx) && typeof tx['name'] === 'string' ? tx['name'] : 'HALAL SERVICES';
     const description = tx && typeof tx === 'object' && !Array.isArray(tx) && typeof tx['description'] === 'string' ? tx['description'] : title;
     return {
       meta: [
-        { title: `${title} | NOUR HALAL FOODS` },
+        { title: `${title} | HALAL SERVICES` },
         { name: 'description', content: description },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },

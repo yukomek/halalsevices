@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NOUR HALAL FOODS" },
+      { title: "HALAL SERVICES" },
       { name: "description", content: "Calidad que inspira confianza. Productos y alimentación Halal." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "NOUR HALAL FOODS" },
+      { property: "og:title", content: "HALAL SERVICES" },
       { property: "og:description", content: "Calidad que inspira confianza. Productos y alimentación Halal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

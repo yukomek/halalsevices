@@ -34,8 +34,8 @@ export function Logo() {
         <path d="M29 38c-2-15 8-23 24-25-1 14-8 24-22 26m-2 5 17-24" fill="none" stroke="currentColor" strokeWidth="2" />
       </svg>
       <div>
-        <div className="brand-name">NOUR</div>
-        <div className="brand-sub">HALAL FOODS</div>
+        <div className="brand-name">HALAL</div>
+        <div className="brand-sub">SERVICES</div>
       </div>
     </div>
   );
@@ -159,7 +159,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
             </div>
           </div>
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} NOUR HALAL FOODS. {t.rights}</p>
+            <p>© {new Date().getFullYear()} HALAL SERVICES. {t.rights}</p>
             <nav>
               {(['legal', 'privacy', 'cookies', 'terms', 'accessibility'] as PageKey[]).map((k) => (
                 <SiteLink key={k} lang={lang} page={k}>{t.titles[k]}</SiteLink>
@@ -212,7 +212,7 @@ export function Home({ lang }: { lang: Lang }) {
             <div className="hero-seal-row">
               <HalalSeal lang={lang} compact />
             </div>
-            <div className="eyebrow text-gold mt-5">NOUR HALAL FOODS · {t.eyebrow}</div>
+            <div className="eyebrow text-gold mt-5">HALAL SERVICES · {t.eyebrow}</div>
             <h1>{t.heroTitle[0]} <em>{t.heroTitle[1]}</em></h1>
             <p>{t.heroText}</p>
             <div className="hero-actions">
@@ -444,7 +444,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
     <Shell lang={lang} page={page}>
       <section className="page-heading">
         <div className="container-nour">
-          <span className="eyebrow text-gold">NOUR HALAL FOODS</span>
+          <span className="eyebrow text-gold">HALAL SERVICES</span>
           <h1>{heading}</h1>
           <p>{intro}</p>
         </div>
@@ -750,7 +750,7 @@ export function Detail({ lang, id }: { lang: Lang; id: string }) {
     <Shell lang={lang} page="news">
       <section className="page-heading">
         <div className="container-nour">
-          <span className="eyebrow text-gold">NOUR HALAL FOODS</span>
+          <span className="eyebrow text-gold">HALAL SERVICES</span>
           <h1>{tx.name}</h1>
           <p>{tx.description}</p>
         </div>
