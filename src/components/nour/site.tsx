@@ -245,19 +245,6 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="section verify-highlight-band">
-        <div className="container-nour verify-highlight-inner">
-          <div>
-            <span className="eyebrow text-gold">{t.verifyBlockEyebrow}</span>
-            <h2>{t.verifyBlockTitle}</h2>
-            <p className="mt-3 max-w-2xl">{t.verifyBlockText}</p>
-          </div>
-          <Button asChild variant="gold" size="lg">
-            <SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyBlockBtn}<ArrowRight /></SiteLink>
-          </Button>
-        </div>
-      </section>
-
       <section className="section product-band">
         <div className="container-nour">
           <div className="section-heading">
@@ -278,6 +265,19 @@ export function Home({ lang }: { lang: Lang }) {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section verify-highlight-band">
+        <div className="container-nour verify-highlight-inner">
+          <div>
+            <span className="eyebrow text-gold">{t.verifyBlockEyebrow}</span>
+            <h2>{t.verifyBlockTitle}</h2>
+            <p className="mt-3 max-w-2xl">{t.verifyBlockText}</p>
+          </div>
+          <Button asChild variant="gold" size="lg">
+            <SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyBlockBtn}<ArrowRight /></SiteLink>
+          </Button>
         </div>
       </section>
 
