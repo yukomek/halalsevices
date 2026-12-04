@@ -33,12 +33,12 @@ import halalGuaranteeMark from '@/assets/halal-guarantee-seal-mark.png.asset.jso
 import certificationMeatInspection from '@/assets/certification-meat-inspection.jpeg.asset.json';
 
 const certificationPhotos = [
-  certificationMeatInspection.url,
+  inspectorHero,
   halalHero,
   halalInspectionHero,
   meatCollection,
   inspectorAudit,
-  inspectorFacility,
+  certificationMeatInspection.url,
   halalAuditScopes,
 ];
 
