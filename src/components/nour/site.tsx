@@ -470,22 +470,6 @@ function BlockGrid({ blocks, action, images }: { blocks: Block[]; action?: React
   );
 }
 
-function Steps({ title, steps }: { title: string; steps: string[] }) {
-  return (
-    <div className="mt-14">
-      <h2 className="font-display text-4xl mb-8">{title}</h2>
-      <div className="sector-grid">
-        {steps.map((s, i) => (
-          <article key={s} className="sector">
-            <span className="text-xs text-olive">{String(i + 1).padStart(2, '0')}</span>
-            <p className="mt-3 font-medium text-foreground">{s}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
   const t = copy[lang];
   const heading = t.headings[page] ?? t.titles[page];
@@ -513,7 +497,10 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           {page === 'certification' && (
             <>
               <BlockGrid blocks={t.pages.certification ?? []} images={certificationPhotos} />
-              <Steps title={t.certProcessTitle} steps={t.certSteps} />
+              <div className="mt-14">
+                <h2 className="font-display text-4xl mb-8">{t.certProcessTitle}</h2>
+                <CertificationProcessInfographic lang={lang} showPhoto={false} showNote={false} />
+              </div>
               <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t pt-7">
                 <div className="flex gap-4 text-base text-muted-foreground max-w-2xl"><FileCheck2 className="text-olive shrink-0" />{t.scopeNote}</div>
                 <Button asChild size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>

@@ -187,7 +187,15 @@ export function HomeProcessSummary({ lang }: { lang: Lang }) {
   );
 }
 
-export function CertificationProcessInfographic({ lang }: { lang: Lang }) {
+export function CertificationProcessInfographic({
+  lang,
+  showPhoto = true,
+  showNote = true,
+}: {
+  lang: Lang;
+  showPhoto?: boolean;
+  showNote?: boolean;
+}) {
   const t = processData[lang];
   const [active, setActive] = useState(0);
   const current = t.steps[active] ?? t.steps[0]!;
@@ -195,7 +203,7 @@ export function CertificationProcessInfographic({ lang }: { lang: Lang }) {
 
   return (
     <div className="infographic-wrap">
-      <img src={auditPhoto} alt={t.steps[1]?.title} className="full-photo" loading="lazy" />
+      {showPhoto && <img src={auditPhoto} alt={t.steps[1]?.title} className="full-photo" loading="lazy" />}
 
       <div className="process-stepper-layout">
         <ol className="process-stepper-list">
@@ -253,7 +261,7 @@ export function CertificationProcessInfographic({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <p className="mt-10 text-base text-muted-foreground border-t pt-6">{t.note}</p>
+      {showNote && <p className="mt-10 text-base text-muted-foreground border-t pt-6">{t.note}</p>}
     </div>
   );
 }
