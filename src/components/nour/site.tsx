@@ -24,6 +24,9 @@ import halalAuditScopes from '@/assets/halal-audit-scopes.jpg';
 import halalHero from '@/assets/halal-hero.jpg';
 import halalInspectionHero from '@/assets/halal-inspection-hero.jpg';
 import meatCollection from '@/assets/meat-collection.jpg';
+import beefCuts from '@/assets/beef-cuts.jpg';
+import lambCuts from '@/assets/lamb-cuts.jpg';
+import chickenCuts from '@/assets/chicken-cuts.jpg';
 
 const certificationPhotos = [
   inspectorHero,
@@ -36,9 +39,9 @@ const certificationPhotos = [
 ];
 
 const meatScopePhotos = [
-  meatCollection,
-  halalInspectionHero,
-  inspectorFacility,
+  beefCuts,
+  lambCuts,
+  chickenCuts,
   halalAuditScopes,
 ];
 
