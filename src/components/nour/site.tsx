@@ -325,17 +325,20 @@ export function Home({ lang }: { lang: Lang }) {
 
       <section className="section halal-band">
         <div className="container-nour halal-layout">
-          <div className="halal-symbol"><HalalSeal lang={lang} /></div>
-          <div>
+          <div className="halal-symbol">
+            <div className="halal-seal-frame"><HalalSeal lang={lang} /></div>
+          </div>
+          <div className="halal-copy">
             <span className="eyebrow text-gold">{t.valueTag}</span>
             <h2>{t.valueTitle}</h2>
             <p className="mt-5">{t.valueText}</p>
-            <div className="grid sm:grid-cols-2 gap-5 mt-6">
-              {t.valuePoints.map((v) => (
-                <div key={v.title}>
-                  <h3 className="font-display text-2xl text-gold">{v.title}</h3>
-                  <p className="mt-1">{v.text}</p>
-                </div>
+            <div className="value-grid">
+              {t.valuePoints.map((v, i) => (
+                <article className="value-card" key={v.title}>
+                  <span className="value-num">0{i + 1}</span>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                </article>
               ))}
             </div>
             <Button asChild variant="hero" className="mt-6">
