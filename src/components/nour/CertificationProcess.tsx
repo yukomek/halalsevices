@@ -7,16 +7,10 @@ import { Button } from '@/components/ui/button';
 import { SiteLink } from './site';
 import type { Lang } from '@/lib/nour-content';
 import auditPhoto from '@/assets/inspector-audit.jpg';
-import facilityPhoto from '@/assets/inspector-facility.jpg';
 
 const stepIcons = [
   FileText, FolderSearch, CalendarCheck2, Building2,
   ShieldCheck, ClipboardCheck, Award, RefreshCw,
-];
-
-const phaseTones = [
-  'phase-mint', 'phase-ice', 'phase-beige', 'phase-mint',
-  'phase-ice', 'phase-beige', 'phase-gold', 'phase-forest',
 ];
 
 const processData: Record<Lang, {
@@ -195,33 +189,71 @@ export function HomeProcessSummary({ lang }: { lang: Lang }) {
 
 export function CertificationProcessInfographic({ lang }: { lang: Lang }) {
   const t = processData[lang];
+  const [active, setActive] = useState(0);
+  const current = t.steps[active] ?? t.steps[0]!;
+  const ActiveIcon = stepIcons[active] ?? ShieldCheck;
+
   return (
     <div className="infographic-wrap">
-      <div className="infographic-photos">
-        <img src={auditPhoto} alt={t.steps[1]?.title} className="infographic-photo" loading="lazy" />
-        <img src={facilityPhoto} alt={t.steps[3]?.title} className="infographic-photo" loading="lazy" />
+      <img src={auditPhoto} alt={t.steps[1]?.title} className="full-photo" loading="lazy" />
+
+      <div className="process-stepper-layout">
+        <ol className="process-stepper-list">
+          {t.steps.map((step, i) => {
+            const isActive = i === active;
+            const isDone = i < active;
+            return (
+              <li key={step.title} className={`process-stepper-item ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}`}>
+                <button
+                  type="button"
+                  className="process-stepper-btn"
+                  aria-current={isActive ? 'step' : undefined}
+                  onClick={() => setActive(i)}
+                >
+                  <span className="process-stepper-track" aria-hidden="true">
+                    <span className="process-stepper-circle">{i + 1}</span>
+                    {i < t.steps.length - 1 && <span className="process-stepper-line" />}
+                  </span>
+                  <span className="process-stepper-title">{step.title}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div key={active} className="process-stepper-detail fade-in" aria-live="polite">
+          <div className="process-detail-head">
+            <span className="process-detail-badge">
+              {t.phaseLabel} {active + 1} / {t.steps.length}
+            </span>
+            <span className="process-detail-icon"><ActiveIcon size={22} /></span>
+          </div>
+          <h3>{current.title}</h3>
+          <p>{current.text}</p>
+          <div className="process-detail-nav">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={active === 0}
+              onClick={() => setActive((v) => Math.max(0, v - 1))}
+            >
+              <ChevronLeft size={16} />{t.prevLabel}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={active === t.steps.length - 1}
+              onClick={() => setActive((v) => Math.min(t.steps.length - 1, v + 1))}
+            >
+              {t.nextLabel}<ChevronRight size={16} />
+            </Button>
+          </div>
+        </div>
       </div>
 
-      <div className="infographic-grid">
-        {t.steps.map((step, i) => {
-          const Icon = stepIcons[i] ?? ShieldCheck;
-          return (
-            <article key={step.title} className={`infographic-step ${phaseTones[i]}`}>
-              <div className="infographic-step-head">
-                <span className="infographic-step-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="infographic-step-icon"><Icon size={24} /></span>
-              </div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-              {i < t.steps.length - 1 && (
-                <span className="infographic-arrow" aria-hidden="true"><ArrowRight size={18} /></span>
-              )}
-            </article>
-          );
-        })}
-      </div>
-
-      <p className="mt-10 text-sm text-muted-foreground border-t pt-6">{t.note}</p>
+      <p className="mt-10 text-base text-muted-foreground border-t pt-6">{t.note}</p>
     </div>
   );
 }

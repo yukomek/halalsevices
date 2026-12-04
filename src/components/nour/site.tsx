@@ -20,6 +20,27 @@ import { HalalSeal } from './HalalSeal';
 import inspectorHero from '@/assets/inspector-hero.jpg';
 import inspectorAudit from '@/assets/inspector-audit.jpg';
 import inspectorFacility from '@/assets/inspector-facility.jpg';
+import halalAuditScopes from '@/assets/halal-audit-scopes.jpg';
+import halalHero from '@/assets/halal-hero.jpg';
+import halalInspectionHero from '@/assets/halal-inspection-hero.jpg';
+import meatCollection from '@/assets/meat-collection.jpg';
+
+const certificationPhotos = [
+  inspectorHero,
+  halalHero,
+  halalInspectionHero,
+  meatCollection,
+  inspectorAudit,
+  inspectorFacility,
+  halalAuditScopes,
+];
+
+const meatScopePhotos = [
+  meatCollection,
+  halalInspectionHero,
+  inspectorFacility,
+  halalAuditScopes,
+];
 
 export function SiteLink({ lang, page, children, className }: { lang: Lang; page?: PageKey; children: ReactNode; className?: string }) {
   if (!page) return <Link to="/$lang" params={{ lang }} className={className}>{children}</Link>;
@@ -41,7 +62,7 @@ export function Logo() {
   );
 }
 
-const navKeys: (PageKey | undefined)[] = [undefined, 'about', 'services', 'certification', 'meat', 'scopes', 'process', 'news', 'contact'];
+const navKeys: (PageKey | undefined)[] = [undefined, 'meat', 'certification', 'services', 'scopes', 'process', 'news', 'about', 'contact'];
 
 export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; children: ReactNode }) {
   const t = copy[lang];
@@ -268,19 +289,6 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="section verify-highlight-band">
-        <div className="container-nour verify-highlight-inner">
-          <div>
-            <span className="eyebrow text-gold">{t.verifyBlockEyebrow}</span>
-            <h2>{t.verifyBlockTitle}</h2>
-            <p className="mt-3 max-w-2xl">{t.verifyBlockText}</p>
-          </div>
-          <Button asChild variant="gold" size="lg">
-            <SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyBlockBtn}<ArrowRight /></SiteLink>
-          </Button>
-        </div>
-      </section>
-
       <section className="section halal-band">
         <div className="container-nour halal-layout">
           <div className="halal-symbol"><HalalSeal lang={lang} /></div>
@@ -327,7 +335,7 @@ export function CTA({ lang }: { lang: Lang }) {
       <div className="container-nour cta-inner">
         <div>
           <h2>{t.ctaTitle}</h2>
-          <p className="text-sm text-muted-foreground mt-3">{t.ctaText}</p>
+          <p className="text-base text-muted-foreground mt-3">{t.ctaText}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>
@@ -398,16 +406,19 @@ function Newsletter({ lang }: { lang: Lang }) {
   );
 }
 
-function BlockGrid({ blocks, action }: { blocks: Block[]; action?: ReactNode }) {
+function BlockGrid({ blocks, action, images }: { blocks: Block[]; action?: ReactNode; images?: string[] }) {
   return (
     <div className="editorial-grid">
       {blocks.map((b, i) => (
         <article key={b.title}>
+          {images?.[i] && (
+            <img src={images[i]} alt={b.title} className="editorial-photo" loading="lazy" />
+          )}
           <span className="step-number">{String(i + 1).padStart(2, '0')}</span>
           <h2>{b.title}</h2>
           <p>{b.text}</p>
           {b.items && (
-            <ul className="mt-4 space-y-2 text-sm text-muted-foreground list-disc pl-5">
+            <ul className="mt-4 space-y-2 text-base text-muted-foreground list-disc pl-5">
               {b.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           )}
@@ -460,10 +471,10 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'certification' && (
             <>
-              <BlockGrid blocks={t.pages.certification ?? []} />
+              <BlockGrid blocks={t.pages.certification ?? []} images={certificationPhotos} />
               <Steps title={t.certProcessTitle} steps={t.certSteps} />
               <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t pt-7">
-                <div className="flex gap-4 text-sm text-muted-foreground max-w-2xl"><FileCheck2 className="text-olive shrink-0" />{t.scopeNote}</div>
+                <div className="flex gap-4 text-base text-muted-foreground max-w-2xl"><FileCheck2 className="text-olive shrink-0" />{t.scopeNote}</div>
                 <Button asChild size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>
               </div>
             </>
@@ -475,15 +486,18 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
               <div className="mt-14">
                 <h2 className="font-display text-4xl mb-8">{t.titles.scopes}</h2>
                 <div className="sector-grid">
-                  {t.meatScopes.map((m) => (
+                  {t.meatScopes.map((m, i) => (
                     <article key={m.title} className="sector">
+                      {meatScopePhotos[i] && (
+                        <img src={meatScopePhotos[i]} alt={m.title} className="sector-photo" loading="lazy" />
+                      )}
                       <h2>{m.title}</h2>
                       <p className="mt-3">{m.text}</p>
                     </article>
                   ))}
                 </div>
               </div>
-              <p className="mt-10 text-sm text-muted-foreground">{t.scopeNote}</p>
+              <p className="mt-10 text-base text-muted-foreground">{t.scopeNote}</p>
             </>
           )}
           {page === 'scopes' && (

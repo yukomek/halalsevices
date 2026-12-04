@@ -21,7 +21,7 @@ export type Block = { title: string; text: string; items?: string[] };
 
 const es = {
   slogan: 'Inspección, control y certificación Halal',
-  nav: ['Inicio','Quiénes somos','Servicios','Certificación','Carne Halal','Ámbitos','Proceso','Actualidad','Contacto'],
+  nav: ['Inicio','Carne Halal','Certificación','Servicios','Ámbitos','Proceso','Actualidad','Quiénes somos','Contacto'],
   requestCert: 'Solicitar certificación', ourServices: 'Nuestros servicios', specialist: 'Contactar con un especialista', budget: 'Solicitar presupuesto', inspection: 'Solicitar una inspección', requestInfo: 'Solicitar información',
   verifyNav: 'Consultar certificado',
   verifyBlockEyebrow: 'VERIFICACIÓN PÚBLICA',
@@ -135,7 +135,7 @@ export type Copy = typeof es;
 
 const fr: Copy = {
   slogan: 'Inspection, contrôle et certification Halal',
-  nav: ['Accueil','Qui sommes-nous','Services','Certification','Viande Halal','Domaines','Processus','Actualités','Contact'],
+  nav: ['Accueil','Viande Halal','Certification','Services','Domaines','Processus','Actualités','Qui sommes-nous','Contact'],
   requestCert: 'Demander une certification', ourServices: 'Nos services', specialist: 'Contacter un spécialiste', budget: 'Demander un devis', inspection: 'Demander une inspection', requestInfo: 'Demander des informations',
   verifyNav: 'Vérifier un certificat',
   verifyBlockEyebrow: 'VÉRIFICATION PUBLIQUE',
@@ -248,7 +248,7 @@ const fr: Copy = {
 
 const en: Copy = {
   slogan: 'Halal Inspection, Control and Certification',
-  nav: ['Home','About us','Services','Certification','Halal meat','Scopes','Process','News','Contact'],
+  nav: ['Home','Halal meat','Certification','Services','Scopes','Process','News','About us','Contact'],
   requestCert: 'Request certification', ourServices: 'Our services', specialist: 'Contact a specialist', budget: 'Request a quote', inspection: 'Request an inspection', requestInfo: 'Request information',
   verifyNav: 'Verify certificate',
   verifyBlockEyebrow: 'PUBLIC VERIFICATION',
