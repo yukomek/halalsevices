@@ -14,3 +14,4 @@
 - [x] halalservices.es: dominio activo y marcado como principal (www.halalservices.es).
 - [x] Dirección de contacto: Madrid, España (ES/FR/EN).
 - [x] Correo corporativo info@halalservices.es en los datos de contacto.
+- [x] Foto de carnicería para el bloque 3 de Certificación Halal (sustituye la descartada).

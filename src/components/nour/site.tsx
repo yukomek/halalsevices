@@ -23,7 +23,7 @@ import inspectorAudit from '@/assets/inspector-audit.jpg';
 import inspectorFacility from '@/assets/inspector-facility.jpg';
 import halalAuditScopes from '@/assets/halal-audit-scopes.jpg';
 import halalHero from '@/assets/halal-hero.jpg';
-import halalInspectionHero from '@/assets/halal-inspection-hero.jpg';
+import halalButcherShop from '@/assets/halal-butcher-shop-v2.jpg';
 import meatCollection from '@/assets/meat-collection.jpg';
 import beefCuts from '@/assets/beef-cuts.jpg';
 import lambCuts from '@/assets/lamb-cuts.jpg';
@@ -35,7 +35,7 @@ import certificationMeatInspection from '@/assets/certification-meat-inspection.
 const certificationPhotos = [
   inspectorHero,
   halalHero,
-  halalInspectionHero,
+  halalButcherShop,
   meatCollection,
   inspectorAudit,
   certificationMeatInspection.url,
