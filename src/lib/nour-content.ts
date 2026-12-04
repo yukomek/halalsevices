@@ -21,6 +21,7 @@ export type Block = { title: string; text: string; items?: string[] };
 
 const es = {
   slogan: 'Inspección, control y certificación Halal',
+  topbarSlogan: 'Inspección, control y certificación Halal en España y Europa',
   nav: ['Inicio','Carne Halal','Certificación','Servicios','Ámbitos','Proceso','Actualidad','Quiénes somos','Contacto'],
   requestCert: 'Solicitar certificación', ourServices: 'Nuestros servicios', specialist: 'Contactar con un especialista', budget: 'Solicitar presupuesto', inspection: 'Solicitar una inspección', requestInfo: 'Solicitar información',
   verifyNav: 'Consultar certificado',
@@ -135,6 +136,7 @@ export type Copy = typeof es;
 
 const fr: Copy = {
   slogan: 'Inspection, contrôle et certification Halal',
+  topbarSlogan: 'Inspection, contrôle et certification Halal en Espagne et en Europe',
   nav: ['Accueil','Viande Halal','Certification','Services','Domaines','Processus','Actualités','Qui sommes-nous','Contact'],
   requestCert: 'Demander une certification', ourServices: 'Nos services', specialist: 'Contacter un spécialiste', budget: 'Demander un devis', inspection: 'Demander une inspection', requestInfo: 'Demander des informations',
   verifyNav: 'Vérifier un certificat',
@@ -248,6 +250,7 @@ const fr: Copy = {
 
 const en: Copy = {
   slogan: 'Halal Inspection, Control and Certification',
+  topbarSlogan: 'Halal Inspection, Control and Certification in Spain and Europe',
   nav: ['Home','Halal meat','Certification','Services','Scopes','Process','News','About us','Contact'],
   requestCert: 'Request certification', ourServices: 'Our services', specialist: 'Contact a specialist', budget: 'Request a quote', inspection: 'Request an inspection', requestInfo: 'Request information',
   verifyNav: 'Verify certificate',

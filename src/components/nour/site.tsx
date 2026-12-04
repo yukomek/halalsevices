@@ -5,6 +5,7 @@ import { useServerFn } from '@tanstack/react-start';
 import {
   ArrowRight, ArrowDown, Leaf, ShieldCheck, Globe2, ScanLine, Menu, X,
   MessageCircle, CheckCircle2, Building2, FileCheck2, Mail, Phone, MapPin, ClipboardCheck,
+  Facebook, Instagram, Linkedin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -95,9 +96,22 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
       <a href="#main" className="sr-only focus:not-sr-only">{t.skip}</a>
       <div className="topbar">
         <div className="container-nour topbar-inner">
-          <span>{t.slogan}</span>
+          <span>{t.topbarSlogan}</span>
           <div className="topbar-right">
-            <span><Globe2 size={11} className="inline mr-2" />{t.promises[3]}</span>
+            <div className="topbar-social">
+              {socialProfiles.map((s) => (
+                <a
+                  key={s.key}
+                  href={socialUrl(data.settings.socials, s.key, s.url)}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                >
+                  <s.icon size={15} />
+                </a>
+              ))}
+            </div>
             <div className="lang-select">
               {(['es', 'fr', 'en'] as Lang[]).map((l) => (
                 <SiteLink key={l} lang={l} {...(page ? { page } : {})} className={l === lang ? 'selected' : ''}>
@@ -227,6 +241,20 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
 
 const trustIcons = [ShieldCheck, ClipboardCheck, ScanLine, Globe2];
 const serviceIcons = [ScanLine, ShieldCheck, ClipboardCheck, FileCheck2];
+
+const socialProfiles = [
+  { key: 'facebook', name: 'Facebook', icon: Facebook, url: 'https://www.facebook.com/halalservices' },
+  { key: 'instagram', name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/halalservices' },
+  { key: 'linkedin', name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/company/halal-services' },
+];
+
+function socialUrl(socials: unknown, key: string, fallback: string) {
+  if (socials && typeof socials === 'object') {
+    const value = (socials as Record<string, unknown>)[key];
+    if (typeof value === 'string' && value.startsWith('http')) return value;
+  }
+  return fallback;
+}
 
 export function Home({ lang }: { lang: Lang }) {
   const t = copy[lang];
