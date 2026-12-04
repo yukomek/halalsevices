@@ -13,8 +13,13 @@ import {
 import { publicContentOptions } from '@/lib/nour-query';
 import { submitInquiry } from '@/lib/nour.functions';
 import { inquirySchema } from '@/lib/nour-schemas';
-import heroImage from '@/assets/halal-inspection-hero.jpg';
-import scopesImage from '@/assets/halal-audit-scopes.jpg';
+import { CertificateVerifier } from './CertificateVerifier';
+import { CertificationProcessInfographic, HomeProcessSummary } from './CertificationProcess';
+import { CertificationAssistant } from './CertificationAssistant';
+import { HalalSeal } from './HalalSeal';
+import inspectorHero from '@/assets/inspector-hero.jpg';
+import inspectorAudit from '@/assets/inspector-audit.jpg';
+import inspectorFacility from '@/assets/inspector-facility.jpg';
 
 export function SiteLink({ lang, page, children, className }: { lang: Lang; page?: PageKey; children: ReactNode; className?: string }) {
   if (!page) return <Link to="/$lang" params={{ lang }} className={className}>{children}</Link>;
@@ -89,9 +94,14 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
               </SiteLink>
             ))}
           </nav>
-          <Button asChild className="header-request">
-            <SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink>
-          </Button>
+          <div className="header-actions">
+            <Button asChild variant="outline" className="header-verify">
+              <SiteLink lang={lang} page="verify"><ShieldCheck size={14} />{t.verifyNav}</SiteLink>
+            </Button>
+            <Button asChild className="header-request">
+              <SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink>
+            </Button>
+          </div>
           <Button className="mobile-menu" variant="ghost" size="icon" aria-label={mobile ? t.close : t.menu} onClick={() => setMobile(!mobile)}>
             {mobile ? <X /> : <Menu />}
           </Button>
@@ -101,6 +111,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
             {navKeys.map((k, i) => (
               <SiteLink key={i} lang={lang} {...(k ? { page: k } : {})}>{t.nav[i]}</SiteLink>
             ))}
+            <SiteLink lang={lang} page="verify" className="font-semibold text-primary">{t.verifyNav}</SiteLink>
             <SiteLink lang={lang} page="request">{t.requestCert}</SiteLink>
           </nav>
         )}
@@ -127,7 +138,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
             <div>
               <h3>{t.resources}</h3>
               <div className="footer-links">
-                {(['halal', 'scopes', 'process', 'quality', 'faq', 'news'] as PageKey[]).map((k) => (
+                {(['verify', 'halal', 'scopes', 'process', 'quality', 'faq', 'news'] as PageKey[]).map((k) => (
                   <SiteLink key={k} lang={lang} page={k}>{t.titles[k]}</SiteLink>
                 ))}
               </div>
@@ -195,21 +206,24 @@ export function Home({ lang }: { lang: Lang }) {
   const t = copy[lang];
   return (
     <Shell lang={lang}>
-      <section className="home-hero">
-        <img src={heroImage} alt={t.titles.services} width={1920} height={1024} className="hero-image" fetchPriority="high" />
-        <div className="hero-shade" />
-        <div className="container-nour hero-content fade-in">
-          <div className="eyebrow text-gold">NOUR HALAL FOODS · {t.eyebrow}</div>
-          <h1>{t.heroTitle[0]}<br /><em>{t.heroTitle[1]}</em></h1>
-          <p>{t.heroText}</p>
-          <div className="hero-actions">
-            <Button asChild variant="gold" size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>
-            <Button asChild variant="hero" size="lg"><SiteLink lang={lang} page="services">{t.ourServices}<ArrowRight /></SiteLink></Button>
-            <Button asChild variant="hero" size="lg"><SiteLink lang={lang} page="contact">{t.specialist}</SiteLink></Button>
+      <section className="home-hero-split">
+        <div className="container-nour hero-split-grid fade-in">
+          <div className="hero-split-copy">
+            <div className="hero-seal-row">
+              <HalalSeal lang={lang} compact />
+            </div>
+            <div className="eyebrow text-gold mt-5">NOUR HALAL FOODS · {t.eyebrow}</div>
+            <h1>{t.heroTitle[0]} <em>{t.heroTitle[1]}</em></h1>
+            <p>{t.heroText}</p>
+            <div className="hero-actions">
+              <Button asChild variant="gold" size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>
+              <Button asChild variant="hero" size="lg"><SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyNav}</SiteLink></Button>
+            </div>
           </div>
-          <a className="hero-scroll" href="#introduction"><ArrowDown size={14} />{t.scroll}</a>
+          <div className="hero-split-media">
+            <img src={inspectorHero} alt={t.titles.services} width={1536} height={1024} className="hero-split-photo" fetchPriority="high" />
+          </div>
         </div>
-        <span className="hero-index">01 — 03</span>
       </section>
 
       <div className="trust-strip">
@@ -228,6 +242,19 @@ export function Home({ lang }: { lang: Lang }) {
             <p>{t.intro}</p>
             <SiteLink lang={lang} page="about" className="text-link">{t.more}<ArrowRight size={16} /></SiteLink>
           </div>
+        </div>
+      </section>
+
+      <section className="section verify-highlight-band">
+        <div className="container-nour verify-highlight-inner">
+          <div>
+            <span className="eyebrow text-gold">{t.verifyBlockEyebrow}</span>
+            <h2>{t.verifyBlockTitle}</h2>
+            <p className="mt-3 max-w-2xl">{t.verifyBlockText}</p>
+          </div>
+          <Button asChild variant="gold" size="lg">
+            <SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyBlockBtn}<ArrowRight /></SiteLink>
+          </Button>
         </div>
       </section>
 
@@ -256,7 +283,7 @@ export function Home({ lang }: { lang: Lang }) {
 
       <section className="section halal-band">
         <div className="container-nour halal-layout">
-          <div className="halal-symbol"><Leaf /><span>Halal.</span></div>
+          <div className="halal-symbol"><HalalSeal lang={lang} /></div>
           <div>
             <span className="eyebrow text-gold">{t.valueTag}</span>
             <h2>{t.valueTitle}</h2>
@@ -276,6 +303,8 @@ export function Home({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <HomeProcessSummary lang={lang} />
 
       <CTA lang={lang} />
 
@@ -441,7 +470,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'meat' && (
             <>
-              <img src={scopesImage} alt={t.titles.meat} width={1536} height={1024} className="full-photo" loading="lazy" />
+              <img src={inspectorAudit} alt={t.titles.meat} width={1536} height={1024} className="full-photo" loading="lazy" />
               <BlockGrid blocks={t.pages.meat ?? []} />
               <div className="mt-14">
                 <h2 className="font-display text-4xl mb-8">{t.titles.scopes}</h2>
@@ -459,7 +488,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'scopes' && (
             <>
-              <img src={scopesImage} alt={t.titles.scopes} width={1536} height={1024} className="full-photo" loading="lazy" />
+              <img src={inspectorFacility} alt={t.titles.scopes} width={1536} height={1024} className="full-photo" loading="lazy" />
               <BlockGrid
                 blocks={t.scopes}
                 action={<SiteLink lang={lang} page="request" className="text-link">{t.requestCert}<ArrowRight size={15} /></SiteLink>}
@@ -481,8 +510,18 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'process' && (
             <>
-              <Steps title={t.titles.process} steps={t.processSteps} />
-              <p className="mt-10 text-sm text-muted-foreground">{t.scopeNote}</p>
+              <CertificationProcessInfographic lang={lang} />
+              <div className="mt-16">
+                <CertificationAssistant lang={lang} />
+              </div>
+            </>
+          )}
+          {page === 'verify' && (
+            <>
+              <CertificateVerifier lang={lang} />
+              <div className="mt-14">
+                <CertificationAssistant lang={lang} />
+              </div>
             </>
           )}
           {(page === 'about' || page === 'halal' || page === 'quality') && (
