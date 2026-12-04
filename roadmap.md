@@ -9,5 +9,6 @@
 - [ ] Nuevas páginas: servicios, certificación de carne, proceso de inspección, solicitar certificación; ámbitos de certificación en lugar de catálogo.
 - [x] Sello antiguo sustituido por el logotipo HALAL SERVICES (hero y sección «El valor de la certificación»).
 - [x] Sello de garantía Halal: solo en la página de certificación, quitado del resto de páginas.
+- [x] Sello HALAL SERVICES en tamaño pequeño en las batas de los inspectores (fotos de portada, auditoría y planta).
 - [ ] URLs reales de Facebook, Instagram y LinkedIn (ahora son provisionales).
 - [ ] halalservices.es: esperar delegación DNS del registro .es y marcarlo como principal.
