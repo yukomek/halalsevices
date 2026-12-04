@@ -27,7 +27,7 @@ import meatCollection from '@/assets/meat-collection.jpg';
 import beefCuts from '@/assets/beef-cuts.jpg';
 import lambCuts from '@/assets/lamb-cuts.jpg';
 import chickenCuts from '@/assets/chicken-cuts.jpg';
-import processedMeats from '@/assets/processed-meats.jpg';
+import burgersMince from '@/assets/burgers-mince-sausages-nuggets.jpg';
 
 const certificationPhotos = [
   inspectorHero,
@@ -43,7 +43,7 @@ const meatScopePhotos = [
   beefCuts,
   lambCuts,
   chickenCuts,
-  processedMeats,
+  burgersMince,
 ];
 
 export function SiteLink({ lang, page, children, className }: { lang: Lang; page?: PageKey; children: ReactNode; className?: string }) {
