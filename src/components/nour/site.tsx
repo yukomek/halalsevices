@@ -622,14 +622,16 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
             <h1>{heading}</h1>
             <p>{intro}</p>
           </div>
-          <img
-            src={halalGuaranteeMark.url}
-            alt="Sello de garantía Halal"
-            width={392}
-            height={417}
-            className="page-heading-mark"
-            loading="lazy"
-          />
+          {page === 'certification' && (
+            <img
+              src={halalGuaranteeMark.url}
+              alt="Sello de garantía Halal"
+              width={392}
+              height={417}
+              className="page-heading-mark"
+              loading="lazy"
+            />
+          )}
         </div>
       </section>
 
