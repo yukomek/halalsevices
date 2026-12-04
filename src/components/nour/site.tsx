@@ -607,6 +607,113 @@ function DynamicServicesShowcase({ lang, blocks }: { lang: Lang; blocks: Block[]
   );
 }
 
+const aboutSectionIcons = [Building2, ShieldCheck, Globe2, Leaf, ClipboardCheck] as const;
+
+function DynamicAboutSection({ lang, blocks }: { lang: Lang; blocks: Block[] }) {
+  const [active, setActive] = useState(0);
+  const t = copy[lang];
+  const nav = showcaseNavLabels[lang];
+  const current = blocks[active] ?? blocks[0];
+  if (!current) return null;
+  const ActiveIcon = aboutSectionIcons[active] ?? Building2;
+
+  return (
+    <div className="about-dynamic">
+      <div className="about-tabs" role="tablist" aria-label={t.titles.about}>
+        {blocks.map((b, i) => {
+          const Icon = aboutSectionIcons[i] ?? Building2;
+          const isActive = i === active;
+          return (
+            <button
+              key={b.title}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`about-tab ${isActive ? 'is-active' : ''}`}
+              onClick={() => setActive(i)}
+            >
+              <span className="about-tab-top">
+                <span className="about-tab-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="about-tab-icon" aria-hidden="true"><Icon size={18} /></span>
+              </span>
+              <span className="about-tab-title">{b.title}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <article className="about-stage" role="tabpanel" key={current.title}>
+        <div className="about-stage-main">
+          <div className="about-stage-meta">
+            <span className="about-stage-badge">
+              <ActiveIcon size={17} aria-hidden="true" />
+              <span>{String(active + 1).padStart(2, '0')} / {String(blocks.length).padStart(2, '0')}</span>
+            </span>
+            <div className="about-progress" aria-hidden="true">
+              <span style={{ width: `${((active + 1) / blocks.length) * 100}%` }} />
+            </div>
+          </div>
+
+          <h2 className="about-stage-title">{current.title}</h2>
+          <p className="about-stage-text">{current.text}</p>
+
+          {current.items && current.items.length > 0 && (
+            <ul className="about-values-grid">
+              {current.items.map((item) => (
+                <li key={item} className="about-value-pill">
+                  <CheckCircle2 size={17} className="about-value-icon" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="about-stage-footer">
+            <Button asChild size="lg">
+              <SiteLink lang={lang} page="contact">
+                {t.titles.contact}
+                <ArrowRight size={16} />
+              </SiteLink>
+            </Button>
+            <div className="services-stage-nav">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setActive((prev) => (prev - 1 + blocks.length) % blocks.length)}
+              >
+                {nav.prev}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setActive((prev) => (prev + 1) % blocks.length)}
+              >
+                {nav.next}
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <aside className="about-stage-aside" aria-hidden="true">
+          <img
+            src={halalServicesLogo.url}
+            alt=""
+            className="about-stage-logo"
+            loading="lazy"
+          />
+          <div className="about-stage-dots">
+            {blocks.map((b, i) => (
+              <span key={b.title} className={`about-stage-dot ${i === active ? 'is-active' : ''}`} />
+            ))}
+          </div>
+        </aside>
+      </article>
+    </div>
+  );
+}
+
 export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
   const t = copy[lang];
   const heading = t.headings[page] ?? t.titles[page];
@@ -712,7 +819,10 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
               </div>
             </>
           )}
-          {(page === 'about' || page === 'halal' || page === 'quality') && (
+          {page === 'about' && (
+            <DynamicAboutSection lang={lang} blocks={t.pages.about ?? []} />
+          )}
+          {(page === 'halal' || page === 'quality') && (
             <>
               <BlockGrid blocks={t.pages[page] ?? []} />
               {page === 'halal' && <div className="mt-14"><FAQ lang={lang} /></div>}
