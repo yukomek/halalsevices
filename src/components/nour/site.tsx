@@ -222,9 +222,22 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
 }
 
 const trustIcons = [ShieldCheck, ClipboardCheck, ScanLine, Globe2];
+const serviceIcons = [ScanLine, ShieldCheck, ClipboardCheck, FileCheck2];
 
 export function Home({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const [activeService, setActiveService] = useState(0);
+  const [servicePaused, setServicePaused] = useState(false);
+
+  useEffect(() => {
+    if (servicePaused || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => {
+      setActiveService((v) => (v + 1) % t.serviceCards.length);
+    }, 3500);
+    return () => window.clearInterval(id);
+  }, [servicePaused, t.serviceCards.length]);
+
   return (
     <Shell lang={lang}>
       <section className="home-hero-split">
@@ -276,15 +289,36 @@ export function Home({ lang }: { lang: Lang }) {
             </div>
             <SiteLink lang={lang} page="services" className="text-link">{t.ourServices}<ArrowRight size={16} /></SiteLink>
           </div>
-          <div className="sector-grid">
-            {t.serviceCards.map((c, i) => (
-              <article className="sector" key={c.title}>
-                <span className="text-xs text-olive">0{i + 1}</span>
-                <h2 className="mt-3">{c.title}</h2>
-                <p className="mt-3">{c.text}</p>
-                <SiteLink lang={lang} page="services" className="text-link">{t.requestInfo}<ArrowRight size={15} /></SiteLink>
-              </article>
-            ))}
+          <div
+            className="service-dynamic-grid"
+            onMouseEnter={() => setServicePaused(true)}
+            onMouseLeave={() => setServicePaused(false)}
+            onFocusCapture={() => setServicePaused(true)}
+            onBlurCapture={() => setServicePaused(false)}
+          >
+            {t.serviceCards.map((c, i) => {
+              const Icon = serviceIcons[i] ?? ShieldCheck;
+              const isActive = i === activeService;
+              return (
+                <article
+                  key={c.title}
+                  className={`service-dynamic-card ${isActive ? 'is-active' : ''}`}
+                  onMouseEnter={() => setActiveService(i)}
+                  onClick={() => setActiveService(i)}
+                >
+                  <span className="service-dynamic-bar" aria-hidden="true" />
+                  <div className="service-dynamic-head">
+                    <span className="service-dynamic-num">0{i + 1}</span>
+                    <span className="service-dynamic-icon" aria-hidden="true"><Icon size={20} /></span>
+                  </div>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                  <SiteLink lang={lang} page="services" className="service-dynamic-link">
+                    {t.requestInfo}<ArrowRight size={15} />
+                  </SiteLink>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
