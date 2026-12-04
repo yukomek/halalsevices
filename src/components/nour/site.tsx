@@ -30,9 +30,10 @@ import lambCuts from '@/assets/lamb-cuts.jpg';
 import chickenCuts from '@/assets/chicken-cuts.jpg';
 import burgersMince from '@/assets/burgers-mince-sausages-nuggets.jpg';
 import halalGuaranteeMark from '@/assets/halal-guarantee-seal-mark.png.asset.json';
+import certificationMeatInspection from '@/assets/certification-meat-inspection.jpeg.asset.json';
 
 const certificationPhotos = [
-  inspectorHero,
+  certificationMeatInspection.url,
   halalHero,
   halalInspectionHero,
   meatCollection,
@@ -878,6 +879,7 @@ function News({ lang }: { lang: Lang }) {
 
   return (
     <>
+      <h2 className="font-display text-3xl mb-6">{t.newsTitle}</h2>
       <div className="catalog-toolbar">
         <input placeholder={t.search} aria-label={t.search} value={search} onChange={(e) => setSearch(e.target.value)} />
         <select aria-label={t.all} value={category} onChange={(e) => setCategory(e.target.value)}>

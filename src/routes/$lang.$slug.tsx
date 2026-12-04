@@ -5,6 +5,7 @@ import { publicContentOptions } from '@/lib/nour-query';
 import { pageHead } from '@/lib/nour-head';
 
 export const Route = createFileRoute('/$lang/$slug')({
+  staticData: { sitemap: true },
   beforeLoad: ({ params }) => {
     if (!isLang(params.lang)) throw notFound();
     const moved = legacySlugs[params.lang][params.slug];

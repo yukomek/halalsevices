@@ -74,6 +74,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -81,14 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "HALAL SERVICES" },
-      { name: "description", content: "Calidad que inspira confianza. Productos y alimentación Halal." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "HALAL SERVICES" },
-      { property: "og:description", content: "Calidad que inspira confianza. Productos y alimentación Halal." },
+      { title: "HALAL SERVICES — Inspección, control y certificación Halal" },
+      { name: "description", content: "Entidad especializada en inspección, control, auditoría y certificación Halal en España y Europa." },
+      { property: "og:title", content: "HALAL SERVICES — Inspección, control y certificación Halal" },
+      { property: "og:description", content: "Entidad especializada en inspección, control, auditoría y certificación Halal en España y Europa." },
+      { property: "og:site_name", content: "HALAL SERVICES" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

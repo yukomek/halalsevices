@@ -32,6 +32,7 @@ import { Route as QueEsHalalRouteImport } from './routes/que-es-halal'
 import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
 import { Route as SectoresRouteImport } from './routes/sectores'
 import { Route as ServiciosHalalRouteImport } from './routes/servicios-halal'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolicitarCertificacionRouteImport } from './routes/solicitar-certificacion'
 import { Route as SolicitarInformacionRouteImport } from './routes/solicitar-informacion'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
@@ -153,6 +154,11 @@ const ServiciosHalalRoute = ServiciosHalalRouteImport.update({
   path: '/servicios-halal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolicitarCertificacionRoute = SolicitarCertificacionRouteImport.update({
   id: '/solicitar-certificacion',
   path: '/solicitar-certificacion',
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/quienes-somos': typeof QuienesSomosRoute
   '/sectores': typeof SectoresRoute
   '/servicios-halal': typeof ServiciosHalalRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solicitar-certificacion': typeof SolicitarCertificacionRoute
   '/solicitar-informacion': typeof SolicitarInformacionRoute
   '/$lang/$slug': typeof LangSlugRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/quienes-somos': typeof QuienesSomosRoute
   '/sectores': typeof SectoresRoute
   '/servicios-halal': typeof ServiciosHalalRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solicitar-certificacion': typeof SolicitarCertificacionRoute
   '/solicitar-informacion': typeof SolicitarInformacionRoute
   '/$lang/$slug': typeof LangSlugRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/quienes-somos': typeof QuienesSomosRoute
   '/sectores': typeof SectoresRoute
   '/servicios-halal': typeof ServiciosHalalRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solicitar-certificacion': typeof SolicitarCertificacionRoute
   '/solicitar-informacion': typeof SolicitarInformacionRoute
   '/$lang/$slug': typeof LangSlugRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/quienes-somos'
     | '/sectores'
     | '/servicios-halal'
+    | '/sitemap.xml'
     | '/solicitar-certificacion'
     | '/solicitar-informacion'
     | '/$lang/$slug'
@@ -326,6 +336,7 @@ export interface FileRouteTypes {
     | '/quienes-somos'
     | '/sectores'
     | '/servicios-halal'
+    | '/sitemap.xml'
     | '/solicitar-certificacion'
     | '/solicitar-informacion'
     | '/$lang/$slug'
@@ -356,6 +367,7 @@ export interface FileRouteTypes {
     | '/quienes-somos'
     | '/sectores'
     | '/servicios-halal'
+    | '/sitemap.xml'
     | '/solicitar-certificacion'
     | '/solicitar-informacion'
     | '/$lang/$slug'
@@ -387,6 +399,7 @@ export interface RootRouteChildren {
   QuienesSomosRoute: typeof QuienesSomosRoute
   SectoresRoute: typeof SectoresRoute
   ServiciosHalalRoute: typeof ServiciosHalalRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolicitarCertificacionRoute: typeof SolicitarCertificacionRoute
   SolicitarInformacionRoute: typeof SolicitarInformacionRoute
   LangSlugRoute: typeof LangSlugRoute
@@ -557,6 +570,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiciosHalalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solicitar-certificacion': {
       id: '/solicitar-certificacion'
       path: '/solicitar-certificacion'
@@ -619,6 +639,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuienesSomosRoute: QuienesSomosRoute,
   SectoresRoute: SectoresRoute,
   ServiciosHalalRoute: ServiciosHalalRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolicitarCertificacionRoute: SolicitarCertificacionRoute,
   SolicitarInformacionRoute: SolicitarInformacionRoute,
   LangSlugRoute: LangSlugRoute,
