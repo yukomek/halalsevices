@@ -29,6 +29,7 @@ import beefCuts from '@/assets/beef-cuts.jpg';
 import lambCuts from '@/assets/lamb-cuts.jpg';
 import chickenCuts from '@/assets/chicken-cuts.jpg';
 import burgersMince from '@/assets/burgers-mince-sausages-nuggets.jpg';
+import halalGuaranteeMark from '@/assets/halal-guarantee-seal-mark.png.asset.json';
 
 const certificationPhotos = [
   inspectorHero,
@@ -507,10 +508,20 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
   return (
     <Shell lang={lang} page={page}>
       <section className="page-heading">
-        <div className="container-nour">
-          <span className="eyebrow text-gold">HALAL SERVICES</span>
-          <h1>{heading}</h1>
-          <p>{intro}</p>
+        <div className="container-nour page-heading-inner">
+          <div className="page-heading-copy">
+            <span className="eyebrow text-gold">HALAL SERVICES</span>
+            <h1>{heading}</h1>
+            <p>{intro}</p>
+          </div>
+          <img
+            src={halalGuaranteeMark.url}
+            alt="Sello de garantía Halal"
+            width={392}
+            height={417}
+            className="page-heading-mark"
+            loading="lazy"
+          />
         </div>
       </section>
 
