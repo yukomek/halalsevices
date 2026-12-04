@@ -41,6 +41,21 @@ const certificationPhotos = [
   halalAuditScopes,
 ];
 
+const serviceShowcasePhotos = [
+  inspectorHero,
+  inspectorFacility,
+  inspectorAudit,
+  halalAuditScopes,
+];
+
+const serviceShowcaseIcons = [ScanLine, ShieldCheck, ClipboardCheck, FileCheck2];
+
+const showcaseNavLabels: Record<Lang, { prev: string; next: string }> = {
+  es: { prev: 'Anterior', next: 'Siguiente' },
+  fr: { prev: 'Précédent', next: 'Suivant' },
+  en: { prev: 'Previous', next: 'Next' },
+};
+
 const meatScopePhotos = [
   beefCuts,
   lambCuts,
@@ -499,6 +514,99 @@ function BlockGrid({ blocks, action, images }: { blocks: Block[]; action?: React
   );
 }
 
+function DynamicServicesShowcase({ lang, blocks }: { lang: Lang; blocks: Block[] }) {
+  const [active, setActive] = useState(0);
+  const t = copy[lang];
+  const nav = showcaseNavLabels[lang];
+  const current = blocks[active] ?? blocks[0];
+  if (!current) return null;
+  const ActiveIcon = serviceShowcaseIcons[active] ?? ShieldCheck;
+  const photo = serviceShowcasePhotos[active] ?? inspectorHero;
+
+  return (
+    <div className="services-showcase">
+      <div className="services-showcase-rail" role="tablist" aria-label={t.titles.services}>
+        {blocks.map((b, i) => {
+          const Icon = serviceShowcaseIcons[i] ?? ShieldCheck;
+          const isActive = i === active;
+          return (
+            <button
+              key={b.title}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`services-rail-btn ${isActive ? 'is-active' : ''}`}
+              onClick={() => setActive(i)}
+            >
+              <span className="services-rail-bar" aria-hidden="true" />
+              <span className="services-rail-icon" aria-hidden="true"><Icon size={20} /></span>
+              <span className="services-rail-copy">
+                <span className="services-rail-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="services-rail-title">{b.title}</span>
+              </span>
+              <ArrowRight size={16} className="services-rail-arrow" aria-hidden="true" />
+            </button>
+          );
+        })}
+      </div>
+
+      <article key={current.title} className="services-showcase-stage" role="tabpanel">
+        <div className="services-stage-media">
+          <img src={photo} alt={current.title} loading="lazy" />
+          <div className="services-stage-overlay" />
+          <div className="services-stage-badge">
+            <ActiveIcon size={16} aria-hidden="true" />
+            <span>{String(active + 1).padStart(2, '0')} / {String(blocks.length).padStart(2, '0')}</span>
+          </div>
+        </div>
+
+        <div className="services-stage-body">
+          <h2>{current.title}</h2>
+          <p className="services-stage-lead">{current.text}</p>
+
+          {current.items && (
+            <ul className="services-stage-items">
+              {current.items.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={17} className="services-item-icon" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="services-stage-footer">
+            <Button asChild size="lg">
+              <SiteLink lang={lang} page="request">
+                {t.requestInfo}
+                <ArrowRight size={16} />
+              </SiteLink>
+            </Button>
+            <div className="services-stage-nav">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setActive((prev) => (prev - 1 + blocks.length) % blocks.length)}
+              >
+                {nav.prev}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setActive((prev) => (prev + 1) % blocks.length)}
+              >
+                {nav.next}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
 export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
   const t = copy[lang];
   const heading = t.headings[page] ?? t.titles[page];
@@ -528,10 +636,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
       <section className="section">
         <div className="container-nour">
           {page === 'services' && (
-            <BlockGrid
-              blocks={t.serviceGroups}
-              action={<SiteLink lang={lang} page="request" className="text-link">{t.requestInfo}<ArrowRight size={15} /></SiteLink>}
-            />
+            <DynamicServicesShowcase lang={lang} blocks={t.serviceGroups} />
           )}
           {page === 'certification' && (
             <>
