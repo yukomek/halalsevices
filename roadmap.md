@@ -11,4 +11,6 @@
 - [x] Sello de garantía Halal: solo en la página de certificación, quitado del resto de páginas.
 - [x] Sello HALAL SERVICES en tamaño pequeño en las batas de los inspectores (fotos de portada, auditoría y planta).
 - [ ] URLs reales de Facebook, Instagram y LinkedIn (ahora son provisionales).
-- [ ] halalservices.es: esperar delegación DNS del registro .es y marcarlo como principal.
+- [x] halalservices.es: dominio activo y marcado como principal (www.halalservices.es).
+- [x] Dirección de contacto: Madrid, España (ES/FR/EN).
+- [x] Correo corporativo info@halalservices.es en los datos de contacto.
