@@ -983,7 +983,7 @@ function ContactForm({ lang, certification }: { lang: Lang; certification: boole
         <h2 className="mb-6">{t.contactData}</h2>
         <a className="text-link" href={whatsappUrl(data.settings.whatsapp, lang)} target="_blank" rel="noreferrer"><Phone size={18} />+34 606 862 041</a>
         {data.settings.email && <p className="mt-5"><Mail size={16} className="inline mr-2" /><a href={`mailto:${data.settings.email}`}>{data.settings.email}</a></p>}
-        <p className="mt-5"><MapPin size={16} className="inline mr-2" />{data.settings.address || t.notProvided}</p>
+        <p className="mt-5"><MapPin size={16} className="inline mr-2" />{data.settings.address || t.location}</p>
         {data.settings.hours && <p>{data.settings.hours}</p>}
         <Button asChild variant="outline" className="mt-7">
           <a href={whatsappUrl(data.settings.whatsapp, lang)} target="_blank" rel="noreferrer"><MessageCircle />{t.consult}</a>
