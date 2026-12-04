@@ -287,6 +287,8 @@ h1,h2,h3 { letter-spacing:0; } h1,h2 { font-family:var(--font-display); font-wei
 .halal-symbol {position:relative;flex-direction:column;align-items:center;justify-content:center;gap:26px;}
 .halal-seal-frame {position:relative;display:flex;align-items:center;justify-content:center;width:min(330px,100%);aspect-ratio:1;padding:11%;border-radius:50%;border:1px solid color-mix(in oklab,var(--gold) 32%,transparent);background:radial-gradient(circle at 50% 42%,color-mix(in oklab,var(--gold) 14%,transparent),transparent 70%);}
 .halal-seal-frame:before {content:'';position:absolute;inset:13px;border-radius:50%;border:1px dashed color-mix(in oklab,var(--gold) 24%,transparent);}
+.halal-seal-logo {display:block;width:100%;height:auto;border-radius:50%;filter:drop-shadow(0 10px 28px oklch(0.1 0.02 160 / 32%));}
+.hero-seal-logo {display:block;width:96px;height:auto;border-radius:50%;filter:drop-shadow(0 8px 22px oklch(0.1 0.02 160 / 35%));}
 .value-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;}
 .value-card {position:relative;padding:22px 22px 24px;border:1px solid color-mix(in oklab,var(--hero-text) 13%,transparent);border-radius:8px;background:color-mix(in oklab,var(--hero-text) 5%,transparent);transition:border-color .35s ease,background-color .35s ease,transform .35s ease;}
 .value-card:before {content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:8px 0 0 8px;background:linear-gradient(180deg,var(--gold),var(--olive));transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.22,1,.36,1);}

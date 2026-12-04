@@ -17,7 +17,7 @@ import { inquirySchema } from '@/lib/nour-schemas';
 import { CertificateVerifier } from './CertificateVerifier';
 import { CertificationProcessInfographic, HomeProcessSummary } from './CertificationProcess';
 import { CertificationAssistant } from './CertificationAssistant';
-import { HalalSeal } from './HalalSeal';
+import halalServicesLogo from '@/assets/halal-services-logo.png.asset.json';
 import inspectorHero from '@/assets/inspector-hero.jpg';
 import inspectorAudit from '@/assets/inspector-audit.jpg';
 import inspectorFacility from '@/assets/inspector-facility.jpg';
@@ -292,7 +292,7 @@ export function Home({ lang }: { lang: Lang }) {
         <div className="container-nour hero-split-grid fade-in">
           <div className="hero-split-copy">
             <div className="hero-seal-row">
-              <HalalSeal lang={lang} compact />
+              <img className="hero-seal-logo" src={halalServicesLogo.url} alt="HALAL SERVICES — حلال" />
             </div>
             <div className="eyebrow text-gold mt-5">HALAL SERVICES · {t.eyebrow}</div>
             <h1>{t.heroTitle[0]} <em>{t.heroTitle[1]}</em></h1>
@@ -374,7 +374,7 @@ export function Home({ lang }: { lang: Lang }) {
       <section className="section halal-band">
         <div className="container-nour halal-layout">
           <div className="halal-symbol">
-            <div className="halal-seal-frame"><HalalSeal lang={lang} /></div>
+            <div className="halal-seal-frame"><img className="halal-seal-logo" src={halalServicesLogo.url} alt="HALAL SERVICES — حلال" /></div>
           </div>
           <div className="halal-copy">
             <span className="eyebrow text-gold">{t.valueTag}</span>

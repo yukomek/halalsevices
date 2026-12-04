@@ -7,3 +7,6 @@
 - [ ] Incorporar WhatsApp confirmado +34 606 862 041.
 - [ ] Reorientar toda la web a inspección, control y certificación Halal (sin venta de productos).
 - [ ] Nuevas páginas: servicios, certificación de carne, proceso de inspección, solicitar certificación; ámbitos de certificación en lugar de catálogo.
+- [ ] Sello antiguo sustituido por el logotipo HALAL SERVICES (hero y sección «El valor de la certificación»): comprobar en el navegador.
+- [ ] URLs reales de Facebook, Instagram y LinkedIn (ahora son provisionales).
+- [ ] halalservices.es: esperar delegación DNS del registro .es y marcarlo como principal.
