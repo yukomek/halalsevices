@@ -85,7 +85,7 @@ export function Logo() {
   );
 }
 
-const navKeys: (PageKey | undefined)[] = [undefined, 'meat', 'certification', 'services', 'scopes', 'process', 'news', 'about', 'contact'];
+const navKeys: (PageKey | undefined)[] = [undefined, 'meat', 'certification', 'services', 'process', 'news', 'about', 'contact'];
 
 export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; children: ReactNode }) {
   const t = copy[lang];
@@ -195,7 +195,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
             <div>
               <h3>{t.resources}</h3>
               <div className="footer-links">
-                {(['verify', 'halal', 'scopes', 'process', 'quality', 'faq', 'news'] as PageKey[]).map((k) => (
+                {(['verify', 'halal', 'process', 'quality', 'faq', 'news'] as PageKey[]).map((k) => (
                   <SiteLink key={k} lang={lang} page={k}>{t.titles[k]}</SiteLink>
                 ))}
               </div>
@@ -767,7 +767,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
               <img src={inspectorAudit} alt={t.titles.meat} width={1312} height={1199} className="full-photo" loading="lazy" />
               <BlockGrid blocks={t.pages.meat ?? []} />
               <div className="mt-14">
-                <h2 className="font-display text-4xl mb-8">{t.titles.scopes}</h2>
+                <h2 className="font-display text-4xl mb-8">{t.meatScopesTitle}</h2>
                 <div className="sector-grid">
                   {t.meatScopes.map((m, i) => (
                     <article key={m.title} className="sector">
@@ -781,16 +781,6 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
                 </div>
               </div>
               <p className="mt-10 text-base text-muted-foreground">{t.scopeNote}</p>
-            </>
-          )}
-          {page === 'scopes' && (
-            <>
-              <img src={inspectorFacility} alt={t.titles.scopes} width={1536} height={1024} className="full-photo" loading="lazy" />
-              <BlockGrid
-                blocks={t.scopes}
-                action={<SiteLink lang={lang} page="request" className="text-link">{t.requestCert}<ArrowRight size={15} /></SiteLink>}
-              />
-              <p className="mt-10 text-sm text-muted-foreground">{t.scopeNote}</p>
             </>
           )}
           {page === 'sectors' && (
