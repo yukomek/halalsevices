@@ -481,3 +481,5 @@ input:not([type=checkbox]):focus-visible,select:focus-visible,textarea:focus-vis
 .verifier-results {display:grid;gap:20px;}
 @media(max-width:900px){.verifier-form{grid-template-columns:1fr;}}
 @media(max-width:640px){.verifier-card,.verifier-empty,.verifier-result{padding:20px;}.verifier-empty{flex-direction:column;}.verifier-empty h2{font-size:28px;}}
+.wa-link {color:var(--whatsapp);} .wa-link:hover {color:var(--whatsapp);opacity:.85;}
+.wa-button {border-color:var(--whatsapp);color:var(--whatsapp);} .wa-button:hover {background:var(--whatsapp);border-color:var(--whatsapp);color:var(--hero-text);}
