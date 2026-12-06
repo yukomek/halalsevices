@@ -4,6 +4,23 @@ import { createClient } from '@supabase/supabase-js';
 import { GatewayError, streamResponse } from '@lovable.dev/ai-gateway';
 import type { Database } from '@/integrations/supabase/types';
 import { assistantQuestionSchema, certificateSearchSchema, inquirySchema } from './nour-schemas';
+import { conditionChaptersEs } from './conditions/es';
+
+const CONDITIONS_CONTEXT = [
+  'Pliego oficial de condiciones de HALAL SERVICES (9 capítulos):',
+  ...conditionChaptersEs.map((chapter, idx) =>
+    [
+      `## ${idx + 1}. ${chapter.title} — ${chapter.summary}`,
+      ...chapter.groups.map((g) =>
+        [
+          `### ${g.title}`,
+          ...(g.paragraphs ?? []),
+          ...g.items.map((item) => `- ${item}`),
+        ].join('\n'),
+      ),
+    ].join('\n'),
+  ),
+].join('\n\n');
 
 function createPublicSupabase() {
   const key = process.env['SUPABASE_PUBLISHABLE_KEY']!;
@@ -95,9 +112,10 @@ export const askCertificationAssistant = createServerFn({ method: 'POST' })
     const langName = data.language === 'fr' ? 'francés' : data.language === 'en' ? 'inglés' : 'español';
     const instructions = [
       `Eres el asistente técnico oficial de HALAL SERVICES. Responde siempre en ${langName}, con tono profesional, claro y conciso.`,
-      'Basa tus respuestas EXCLUSIVAMENTE en el contexto proporcionado sobre las 8 fases del proceso de certificación y los certificados públicos devueltos por la base de datos.',
+      'Basa tus respuestas EXCLUSIVAMENTE en el contexto proporcionado: el pliego oficial de condiciones de HALAL SERVICES, las 8 fases del proceso de certificación y los certificados públicos devueltos por la base de datos.',
       'REGLA ESTRICTA: Nunca inventes números de certificado, empresas certificadas, fechas ni acreditaciones. Si el visitante pregunta por un certificado que no aparece en los registros públicos proporcionados, indica claramente que no consta en el registro público actual y sugiere verificar el número o contactar con HALAL SERVICES (+34 606 862 041 o mediante el formulario de contacto).',
       'Recuerda que HALAL SERVICES es una entidad de inspección, control y certificación Halal; no vende ni comercializa carne ni productos alimentarios.',
+      CONDITIONS_CONTEXT,
       PROCESS_STAGES_CONTEXT,
       `Registros públicos de certificados disponibles:\n${certsContext}`,
     ].join('\n\n');
