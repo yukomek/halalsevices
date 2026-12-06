@@ -767,8 +767,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'meat' && (
             <>
-              <BlockGrid blocks={t.pages.meat ?? []} />
-              <div className="mt-14">
+              <div>
                 <h2 className="font-display text-4xl mb-8">{t.meatScopesTitle}</h2>
                 <div className="sector-grid">
                   {t.meatScopes.map((m, i) => (
@@ -781,6 +780,9 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
                     </article>
                   ))}
                 </div>
+              </div>
+              <div className="mt-14">
+                <BlockGrid blocks={t.pages.meat ?? []} />
               </div>
               <p className="mt-10 text-base text-muted-foreground">{t.scopeNote}</p>
             </>
