@@ -421,7 +421,7 @@ export function Home({ lang }: { lang: Lang }) {
       <section className="section halal-band">
         <div className="container-nour halal-layout">
           <div className="halal-symbol">
-            <div className="halal-seal-frame"><img className="halal-seal-logo" src={halalServicesBlueSeal.url} alt="HALAL SERVICES — حلال" width={1254} height={1254} loading="lazy" /></div>
+            <img className="halal-band-photo" src={halalCertificationStamp.url} alt="Sello de HALAL SERVICES" width={1024} height={1024} loading="lazy" />
           </div>
           <div className="halal-copy">
             <span className="eyebrow text-gold">{t.valueTag}</span>

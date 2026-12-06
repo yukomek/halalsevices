@@ -295,7 +295,8 @@ h1,h2,h3 { letter-spacing:0; } h1,h2 { font-family:var(--font-display); font-wei
 .halal-symbol {position:relative;flex-direction:column;align-items:center;justify-content:center;gap:26px;}
 .halal-seal-frame {position:relative;display:flex;align-items:center;justify-content:center;width:min(330px,100%);aspect-ratio:1;padding:11%;border-radius:50%;border:1px solid color-mix(in oklab,var(--gold) 32%,transparent);background:radial-gradient(circle at 50% 42%,color-mix(in oklab,var(--gold) 14%,transparent),transparent 70%);}
 .halal-seal-frame:before {content:'';position:absolute;inset:13px;border-radius:50%;border:1px dashed color-mix(in oklab,var(--gold) 24%,transparent);}
-.halal-seal-logo {display:block;width:100%;height:auto;border-radius:50%;filter:drop-shadow(0 10px 28px oklch(0.18 0.04 255 / 32%));}
+.halal-seal-logo {display:block;width:100%;height:auto;filter:drop-shadow(0 10px 28px oklch(0.18 0.04 255 / 32%));}
+.halal-band-photo {display:block;width:100%;max-width:330px;height:auto;border-radius:14px;border:1px solid color-mix(in oklab,var(--gold) 45%,transparent);box-shadow:0 22px 46px -22px oklch(0.12 0.03 255 / 65%);}
 .hero-seal-logo {display:block;width:96px;height:auto;border-radius:50%;filter:drop-shadow(0 8px 22px oklch(0.18 0.04 255 / 35%));}
 .value-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;}
 .value-card {position:relative;padding:22px 22px 24px;border:1px solid color-mix(in oklab,var(--hero-text) 13%,transparent);border-radius:8px;background:color-mix(in oklab,var(--hero-text) 5%,transparent);transition:border-color .35s ease,background-color .35s ease,transform .35s ease;}
@@ -368,8 +369,8 @@ h1,h2,h3 { letter-spacing:0; } h1,h2 { font-family:var(--font-display); font-wei
 @media(max-width:960px){.about-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.about-stage{grid-template-columns:1fr}.about-stage-aside{flex-direction:row;justify-content:space-between;padding:22px 28px}.about-stage-logo{width:76px}}
 @media(max-width:640px){.about-tabs{grid-template-columns:1fr 1fr;gap:10px}.about-tab{padding:14px}.about-tab-title{font-size:17px}.about-stage-main{padding:24px 20px}.about-stage-text{font-size:16.5px}.about-values-grid{grid-template-columns:1fr}.about-stage-aside{padding:18px 20px}}
 @media(max-width:640px){.services-showcase-rail{grid-template-columns:1fr}.services-stage-media{height:190px}.services-stage-body{padding:22px}.services-stage-body h2{font-size:29px}.services-stage-items{grid-template-columns:1fr}}
-@media(max-width:1000px){.halal-layout{gap:38px;grid-template-columns:1fr 1fr}.halal-seal-frame{width:min(280px,100%)}}
-@media(max-width:640px){.value-grid{grid-template-columns:1fr;gap:12px}.value-card{padding:18px}.value-card h3{font-size:23px}.halal-seal-frame{width:min(230px,68%)}}
+@media(max-width:1000px){.halal-layout{gap:38px;grid-template-columns:1fr 1fr}.halal-seal-frame{width:min(280px,100%)}.halal-band-photo{max-width:280px}}
+@media(max-width:640px){.value-grid{grid-template-columns:1fr;gap:12px}.value-card{padding:18px}.value-card h3{font-size:23px}.halal-seal-frame{width:min(230px,68%)}.halal-band-photo{max-width:min(280px,82%)}}
 @media(max-width:1000px){.service-dynamic-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:640px){.service-dynamic-grid{grid-template-columns:1fr;}.service-dynamic-card{padding:22px;}.service-dynamic-card h3{font-size:24px;}}
 @media(min-width:1500px){.home-hero{height:650px;}.hero-content h1{font-size:72px;}}
