@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the corporate palette and reusable visual treatments in `src/styles.css`; button variants use semantic tokens so all languages and screens share one identity.
+- Visual redesigns preserve routes, data, translations, legal content, photos, logos and existing interactions; certificate status colors are semantic indicators, not brand decoration.

@@ -1,17 +1,5 @@
-# NOUR HALAL FOODS
-- [ ] Identidad visual, fotografías y portada premium.
-- [ ] Páginas corporativas, catálogo, fichas y traducciones ES/FR/EN.
-- [ ] Consultas, suscripciones y administración segura con Cloud.
-- [ ] Cookies, textos legales, SEO y comprobaciones.
-- [ ] Número WhatsApp y datos legales reales: pendiente del usuario.
-- [ ] Incorporar WhatsApp confirmado +34 606 862 041.
-- [ ] Reorientar toda la web a inspección, control y certificación Halal (sin venta de productos).
-- [ ] Nuevas páginas: servicios, certificación de carne, proceso de inspección, solicitar certificación; ámbitos de certificación en lugar de catálogo.
-- [x] Sello antiguo sustituido por el logotipo HALAL SERVICES (hero y sección «El valor de la certificación»).
-- [x] Sello de garantía Halal: solo en la página de certificación, quitado del resto de páginas.
-- [x] Sello HALAL SERVICES en tamaño pequeño en las batas de los inspectores (fotos de portada, auditoría y planta).
-- [ ] URLs reales de Facebook, Instagram y LinkedIn (ahora son provisionales).
-- [x] halalservices.es: dominio activo y marcado como principal (www.halalservices.es).
-- [x] Dirección de contacto: Madrid, España (ES/FR/EN).
-- [x] Correo corporativo info@halalservices.es en los datos de contacto.
-- [x] Foto de carnicería para el bloque 3 de Certificación Halal (sustituye la descartada).
+# Trabajo actual
+
+- [x] Aplicar la identidad azul marino, dorado y marfil conservando páginas, fotos, logotipo, traducciones y funcionalidades.
+- [x] Comprobar las 60 páginas localizadas a tamaños de ordenador, tablet y móvil; probar menú móvil, consulta de certificados y buscador de condiciones.
+- [ ] URLs reales de Facebook, Instagram y LinkedIn: pendiente de que el propietario las facilite.

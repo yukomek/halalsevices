@@ -174,7 +174,7 @@ export function Shell({ lang, page, children }: { lang: Lang; page?: PageKey; ch
             {navKeys.map((k, i) => (
               <SiteLink key={i} lang={lang} {...(k ? { page: k } : {})}>{t.nav[i]}</SiteLink>
             ))}
-            <SiteLink lang={lang} page="verify" className="font-semibold text-primary">{t.verifyNav}</SiteLink>
+            <SiteLink lang={lang} page="verify" className="font-semibold text-gold">{t.verifyNav}</SiteLink>
             <SiteLink lang={lang} page="request">{t.requestCert}</SiteLink>
           </nav>
         )}
@@ -315,6 +315,7 @@ export function Home({ lang }: { lang: Lang }) {
             </div>
             <div className="eyebrow text-gold mt-5">HALAL SERVICES · {t.eyebrow}</div>
             <h1>{t.heroTitle[0]} <em>{t.heroTitle[1]}</em></h1>
+            <p className="hero-mission">{lang === 'es' ? 'Supervisar es nuestra misión' : lang === 'fr' ? 'Superviser est notre mission' : 'Supervision is our mission'}</p>
             <p>{t.heroText}</p>
             <div className="hero-actions">
               <Button asChild variant="gold" size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>
