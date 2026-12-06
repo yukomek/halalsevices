@@ -483,3 +483,5 @@ input:not([type=checkbox]):focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:640px){.verifier-card,.verifier-empty,.verifier-result{padding:20px;}.verifier-empty{flex-direction:column;}.verifier-empty h2{font-size:28px;}}
 .wa-link {color:var(--whatsapp);} .wa-link:hover {color:var(--whatsapp);opacity:.85;}
 .wa-button {border-color:var(--whatsapp);color:var(--whatsapp);} .wa-button:hover {background:var(--whatsapp);border-color:var(--whatsapp);color:var(--hero-text);}
+.page-heading-stamp-photo {width:clamp(190px,24vw,300px);height:auto;aspect-ratio:1;object-fit:contain;flex:none;border-radius:12px;box-shadow:var(--shadow-card);}
+@media(max-width:640px){.page-heading-stamp-photo{width:180px;max-width:100%;align-self:center;}}

@@ -31,7 +31,7 @@ import beefCuts from '@/assets/beef-cuts.jpg';
 import lambCuts from '@/assets/lamb-cuts.jpg';
 import chickenCuts from '@/assets/chicken-cuts.jpg';
 import burgersMince from '@/assets/burgers-mince-sausages-nuggets.jpg';
-import halalGuaranteeMark from '@/assets/halal-guarantee-seal-mark.png.asset.json';
+import halalCertificationStamp from '@/assets/halal-services-certification-stamp.png.asset.json';
 import certificationMeatInspection from '@/assets/certification-meat-inspection.jpeg.asset.json';
 
 const certificationPhotos = [
@@ -778,12 +778,12 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           </div>
           {page === 'certification' && (
             <img
-              src={halalGuaranteeMark.url}
-              alt="Sello de garantía Halal"
-              width={392}
-              height={417}
-              className="page-heading-mark"
-              loading="lazy"
+              src={halalCertificationStamp.url}
+              alt="HALAL SERVICES"
+              width={1024}
+              height={1024}
+              className="page-heading-stamp-photo"
+              fetchPriority="high"
             />
           )}
         </div>
