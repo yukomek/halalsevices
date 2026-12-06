@@ -17,6 +17,7 @@ import { inquirySchema } from '@/lib/nour-schemas';
 import { CertificateVerifier } from './CertificateVerifier';
 import { CertificationProcessInfographic, HomeProcessSummary } from './CertificationProcess';
 import { CertificationAssistant } from './CertificationAssistant';
+import { CertificationConditions } from './CertificationConditions';
 import halalServicesLogo from '@/assets/halal-services-logo.png.asset.json';
 import inspectorHero from '@/assets/inspector-hero.jpg';
 import inspectorAudit from '@/assets/inspector-audit.jpg';
@@ -807,6 +808,9 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           {page === 'process' && (
             <>
               <CertificationProcessInfographic lang={lang} />
+              <div className="mt-16">
+                <CertificationConditions lang={lang} />
+              </div>
               <div className="mt-16">
                 <CertificationAssistant lang={lang} />
               </div>
