@@ -50,6 +50,12 @@ const serviceShowcasePhotos = [
   halalAuditScopes,
 ];
 
+const heroPhotos = [
+  inspectorHero,
+  inspectorFacility,
+  inspectorAudit,
+];
+
 const serviceShowcaseIcons = [ScanLine, ShieldCheck, ClipboardCheck, FileCheck2];
 
 const showcaseNavLabels: Record<Lang, { prev: string; next: string }> = {
@@ -278,6 +284,8 @@ export function Home({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [activeService, setActiveService] = useState(0);
   const [servicePaused, setServicePaused] = useState(false);
+  const [activeHero, setActiveHero] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
 
   useEffect(() => {
     if (servicePaused || typeof window === 'undefined') return;
@@ -287,6 +295,15 @@ export function Home({ lang }: { lang: Lang }) {
     }, 3500);
     return () => window.clearInterval(id);
   }, [servicePaused, t.serviceCards.length]);
+
+  useEffect(() => {
+    if (heroPaused || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => {
+      setActiveHero((v) => (v + 1) % heroPhotos.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [heroPaused]);
 
   return (
     <Shell lang={lang}>
@@ -304,8 +321,34 @@ export function Home({ lang }: { lang: Lang }) {
               <Button asChild variant="hero" size="lg"><SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyNav}</SiteLink></Button>
             </div>
           </div>
-          <div className="hero-split-media">
-            <img src={inspectorHero} alt={t.titles.services} width={1312} height={1199} className="hero-split-photo" fetchPriority="high" />
+          <div
+            className="hero-split-media"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+          >
+            {heroPhotos.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                alt={t.titles.services}
+                width={1312}
+                height={1199}
+                className={`hero-split-photo${i === activeHero ? ' is-active' : ''}`}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+              />
+            ))}
+            <div className="hero-split-dots">
+              {heroPhotos.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  className={`hero-split-dot${i === activeHero ? ' is-active' : ''}`}
+                  aria-label={`${i + 1} / ${heroPhotos.length}`}
+                  aria-pressed={i === activeHero}
+                  onClick={() => setActiveHero(i)}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
