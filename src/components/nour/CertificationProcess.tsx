@@ -203,7 +203,7 @@ export function CertificationProcessInfographic({
 
   return (
     <div className="infographic-wrap">
-      {showPhoto && <img src={auditPhoto} alt={t.steps[1]?.title} className="full-photo" loading="lazy" />}
+      {showPhoto && <img src={auditPhoto} alt={t.steps[1]?.title} className="process-hero-photo" loading="lazy" />}
 
       <div className="process-stepper-layout">
         <ol className="process-stepper-list">

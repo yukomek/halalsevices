@@ -210,6 +210,10 @@
 .process-home-band { background:var(--petrol-soft); border-block:1px solid var(--border); }
 .process-home-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; margin-top:32px; }
 .process-home-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:24px; display:grid; gap:10px; }
+.section.section-flush { padding-top:0; }
+.process-hero-photo { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:50% 30%; display:block; margin:0; border-radius:0; }
+@media(max-width:640px){ .process-hero-photo { aspect-ratio:4/3; object-position:50% 22%; } }
+
 .process-stepper-layout { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; margin-top:36px; }
 .process-stepper-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
 .process-stepper-item { position:relative; }

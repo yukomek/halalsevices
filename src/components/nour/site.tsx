@@ -744,7 +744,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className={page === 'process' ? 'section section-flush' : 'section'}>
         <div className="container-nour">
           {page === 'services' && (
             <DynamicServicesShowcase lang={lang} blocks={t.serviceGroups} />
