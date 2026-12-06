@@ -767,7 +767,6 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'meat' && (
             <>
-              <img src={inspectorAudit} alt={t.titles.meat} width={1312} height={1199} className="full-photo" loading="lazy" />
               <BlockGrid blocks={t.pages.meat ?? []} />
               <div className="mt-14">
                 <h2 className="font-display text-4xl mb-8">{t.meatScopesTitle}</h2>
