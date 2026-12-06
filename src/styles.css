@@ -162,7 +162,7 @@
   }
 }
 
-:root { --gold: oklch(0.726842 0.098419 82.7352); --olive: var(--gold); --hero-text: oklch(1 0 0); --hero-muted: oklch(0.89 0.012 253); --whatsapp: var(--primary); --hero-shade: linear-gradient(90deg, oklch(0.20 0.04 255 / 86%) 0%, oklch(0.20 0.04 255 / 44%) 48%, transparent 78%); --shadow-float: 0 6px 24px oklch(0.20 0.04 255 / 20%); }
+:root { --gold: oklch(0.726842 0.098419 82.7352); --olive: var(--gold); --hero-text: oklch(1 0 0); --hero-muted: oklch(0.89 0.012 253); --whatsapp: oklch(0.6449 0.1659 152.15); --hero-shade: linear-gradient(90deg, oklch(0.20 0.04 255 / 86%) 0%, oklch(0.20 0.04 255 / 44%) 48%, transparent 78%); --shadow-float: 0 6px 24px oklch(0.20 0.04 255 / 20%); }
 :root { --navy-secondary: oklch(0.356093 0.057139 250.5570); --petrol: var(--navy-secondary); --petrol-soft: oklch(0.95 0.015 225); --mint-soft: oklch(0.96 0.009 253); --beige-soft: oklch(0.955 0.015 85); --status-valid: oklch(0.52 0.14 148); --status-pending: oklch(0.68 0.16 65); --status-revoked: oklch(0.55 0.19 26); --status-unknown: oklch(0.55 0.01 240); }
 
 .header-actions { display:flex; align-items:center; gap:10px; }
