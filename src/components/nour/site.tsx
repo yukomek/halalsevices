@@ -797,7 +797,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageKey }) {
           )}
           {page === 'process' && (
             <>
-              <CertificationProcessInfographic lang={lang} />
+              <img src={inspectorAudit} alt={t.titles.process} width={1312} height={1199} className="process-hero-photo" loading="lazy" />
               <div className="mt-16">
                 <CertificationConditions lang={lang} />
               </div>
