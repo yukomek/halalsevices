@@ -19,7 +19,7 @@ import { CertificationProcessInfographic, HomeProcessSummary } from './Certifica
 import { CertificationAssistant } from './CertificationAssistant';
 import { CertificationConditions } from './CertificationConditions';
 import halalServicesLogo from '@/assets/halal-services-logo.png.asset.json';
-import halalServicesBlueSeal from '@/assets/halal-services-blue-seal.png.asset.json';
+import halalServicesBlueSeal from '@/assets/halal-services-blue-seal-v2.png.asset.json';
 import inspectorHero from '@/assets/inspector-hero.jpg';
 import inspectorAudit from '@/assets/inspector-audit.jpg';
 import inspectorFacility from '@/assets/inspector-facility.jpg';
