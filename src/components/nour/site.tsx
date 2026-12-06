@@ -320,7 +320,7 @@ export function Home({ lang }: { lang: Lang }) {
             <p>{t.heroText}</p>
             <div className="hero-actions">
               <Button asChild variant="gold" size="lg"><SiteLink lang={lang} page="request">{t.requestCert}<ArrowRight /></SiteLink></Button>
-              <Button asChild variant="hero" size="lg"><SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyNav}</SiteLink></Button>
+              <Button asChild variant="secondary" size="lg"><SiteLink lang={lang} page="verify"><ShieldCheck size={16} />{t.verifyNav}</SiteLink></Button>
             </div>
           </div>
           <div
