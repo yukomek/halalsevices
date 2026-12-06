@@ -54,16 +54,39 @@ export const searchCertificates = createServerFn({ method: 'POST' })
       return { results: [], error: 'empty_query' as const };
     }
     const client = createPublicSupabase();
-    let query = client
-      .from('halal_certificates')
-      .select('id, certificate_number, company_name, product_name, product_category, facility_name, issue_date, expiry_date, next_audit_date, certification_standard, issuing_body, certification_status, certificate_pdf_url, public_notes')
-      .eq('is_public', true)
-      .order('expiry_date', { ascending: false })
-      .limit(50);
-    if (certNum) query = query.eq('certificate_number', certNum);
-    if (company.length >= 4) query = query.ilike('company_name', `%${company}%`);
-    if (product) query = query.or(`product_name.ilike.%${product}%,product_category.ilike.%${product}%`);
-    const { data: rows, error } = await query;
+    const baseQuery = () => {
+      let q = client
+        .from('halal_certificates')
+        .select('id, certificate_number, company_name, product_name, product_category, facility_name, issue_date, expiry_date, next_audit_date, certification_standard, issuing_body, certification_status, certificate_pdf_url, public_notes')
+        .eq('is_public', true)
+        .order('expiry_date', { ascending: false })
+        .limit(50);
+      if (certNum) q = q.eq('certificate_number', certNum);
+      if (company.length >= 4) q = q.ilike('company_name', `%${company}%`);
+      return q;
+    };
+    if (product) {
+      const escapedProduct = product.replace(/[%_\\]/g, '\\$&');
+      const pattern = `%${escapedProduct}%`;
+      const [byName, byCategory] = await Promise.all([
+        baseQuery().ilike('product_name', pattern),
+        baseQuery().ilike('product_category', pattern),
+      ]);
+      if (byName.error || byCategory.error) {
+        return { results: [], error: 'service_unavailable' as const };
+      }
+      const seen = new Set<string>();
+      const merged = [...(byName.data ?? []), ...(byCategory.data ?? [])]
+        .filter((row) => {
+          if (seen.has(row.id)) return false;
+          seen.add(row.id);
+          return true;
+        })
+        .sort((a, b) => (b.expiry_date ?? '').localeCompare(a.expiry_date ?? ''))
+        .slice(0, 50);
+      return { results: merged, error: null };
+    }
+    const { data: rows, error } = await baseQuery();
     if (error) return { results: [], error: 'service_unavailable' as const };
     return { results: rows ?? [], error: null };
   });
@@ -156,7 +179,7 @@ export const submitInquiry = createServerFn({method:'POST'}).inputValidator(inqu
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${data.email.toLowerCase()}|${req.headers.get('cf-connecting-ip')??''}`));const fingerprint=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
  const {data:allowed,error:limitError}=await supabaseAdmin.rpc('claim_submission',{_fingerprint:fingerprint});if(limitError||!allowed)throw new Error('Please wait');
- if(data.kind==='subscription'){const {error}=await supabaseAdmin.from('subscribers').upsert({email:data.email.toLowerCase(),language:data.language},{onConflict:'email'});if(error)throw new Error('Unable to save');}
+ if(data.kind==='subscription'){const {error}=await supabaseAdmin.from('subscribers').upsert({email:data.email.toLowerCase(),language:data.language},{onConflict:'email',ignoreDuplicates:true});if(error)throw new Error('Unable to save');}
  else {const {website,startedAt,...details}=data;void website;void startedAt;const {error}=await supabaseAdmin.from('inquiries').insert({name:data.name,email:data.email,kind:data.kind,language:data.language,details});if(error)throw new Error('Unable to save');}
  return {ok:true};
 });
