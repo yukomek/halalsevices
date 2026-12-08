@@ -31,3 +31,4 @@ use the editor.
 
 - Keep the corporate palette and reusable visual treatments in `src/styles.css`; button variants use semantic tokens so all languages and screens share one identity.
 - Visual redesigns preserve routes, data, translations, legal content, photos, logos and existing interactions; certificate status colors are semantic indicators, not brand decoration.
+- Keep Google ownership verification in the root route head so it is present in server-rendered homepage HTML.

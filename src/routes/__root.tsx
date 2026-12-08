@@ -82,6 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "57xEZgloioMA61xAZx4YSk3bgvBg5ZSAKjR6PubvJFY" },
       { title: "HALAL SERVICES — Inspección, control y certificación Halal" },
       { name: "description", content: "Entidad especializada en inspección, control, auditoría y certificación Halal en España y Europa." },
       { property: "og:title", content: "HALAL SERVICES — Inspección, control y certificación Halal" },
