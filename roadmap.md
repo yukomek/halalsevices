@@ -5,3 +5,5 @@
 - [x] Comprobar las 60 páginas localizadas a tamaños de ordenador, tablet y móvil; probar menú móvil, consulta de certificados y buscador de condiciones.
 - [ ] URLs reales de Facebook, Instagram y LinkedIn: pendiente de que el propietario las facilite.
 - [x] Sustituir los dos sellos de Inicio por el sello azul adjunto y comprobarlos en los tres idiomas.
+
+- [x] Adaptar el sello de portada al estilo bordado de la nueva referencia, conservando el sello actual y sus iconos.
