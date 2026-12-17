@@ -176,9 +176,7 @@ export const askCertificationAssistant = createServerFn({ method: 'POST' })
 export const submitInquiry = createServerFn({method:'POST'}).inputValidator(inquirySchema).handler(async({data})=>{
  if(Date.now()-data.startedAt<2000||data.startedAt>Date.now())throw new Error('Invalid submission');
  const req=getRequest(); const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new Error('Invalid origin');
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${data.email.toLowerCase()}|${req.headers.get('cf-connecting-ip')??''}`));const fingerprint=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
- const {data:allowed,error:limitError}=await supabaseAdmin.rpc('claim_submission',{_fingerprint:fingerprint});if(limitError||!allowed)throw new Error('Please wait');
  if(data.kind==='subscription'){const {error}=await supabaseAdmin.from('subscribers').upsert({email:data.email.toLowerCase(),language:data.language},{onConflict:'email',ignoreDuplicates:true});if(error)throw new Error('Unable to save');}
  else {const {website,startedAt,...details}=data;void website;void startedAt;const {error}=await supabaseAdmin.from('inquiries').insert({name:data.name,email:data.email,kind:data.kind,language:data.language,details});if(error)throw new Error('Unable to save');}
  return {ok:true};
