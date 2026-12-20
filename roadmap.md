@@ -7,3 +7,5 @@
 - [x] Sustituir los dos sellos de Inicio por el sello azul adjunto y comprobarlos en los tres idiomas.
 
 - [x] Adaptar el sello de portada al estilo bordado de la nueva referencia, conservando el sello actual y sus iconos.
+
+- [x] Sustituir «Global» por «Certificación» en logo y sellos, conservando las versiones anteriores y comprobando ordenador y móvil.

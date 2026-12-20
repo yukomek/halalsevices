@@ -19,7 +19,7 @@ import { CertificationProcessInfographic, HomeProcessSummary } from './Certifica
 import { CertificationAssistant } from './CertificationAssistant';
 import { CertificationConditions } from './CertificationConditions';
 import halalServicesLogo from '@/assets/halal-services-logo.png.asset.json';
-import halalServicesBlueSeal from '@/assets/halal-services-global-embroidered-logo.png.asset.json';
+import halalServicesBlueSeal from '@/assets/halal-services-certificacion-bordado.png.asset.json';
 import inspectorHero from '@/assets/inspector-hero.jpg';
 import inspectorAudit from '@/assets/inspector-audit.jpg';
 import inspectorFacility from '@/assets/inspector-facility.jpg';
@@ -31,7 +31,7 @@ import beefCuts from '@/assets/beef-cuts.jpg';
 import lambCuts from '@/assets/lamb-cuts.jpg';
 import chickenCuts from '@/assets/chicken-cuts.jpg';
 import burgersMince from '@/assets/burgers-mince-sausages-nuggets.jpg';
-import halalCertificationStamp from '@/assets/halal-services-global-certification-stamp.png.asset.json';
+import halalCertificationStamp from '@/assets/halal-services-certificacion-tampon.png.asset.json';
 import certificationMeatInspection from '@/assets/certification-meat-inspection.jpeg.asset.json';
 
 const certificationPhotos = [
@@ -86,7 +86,7 @@ export function Logo() {
       </svg>
       <div>
         <div className="brand-name">HALAL</div>
-        <div className="brand-sub">SERVICES GLOBAL</div>
+        <div className="brand-sub">SERVICES CERTIFICACIÓN</div>
       </div>
     </div>
   );
@@ -312,7 +312,7 @@ export function Home({ lang }: { lang: Lang }) {
         <div className="container-nour hero-split-grid fade-in">
           <div className="hero-split-copy">
             <div className="hero-seal-row">
-              <img className="hero-seal-logo" src={halalServicesBlueSeal.url} alt="HALAL SERVICES GLOBAL — حلال" width={1254} height={1254} />
+              <img className="hero-seal-logo" src={halalServicesBlueSeal.url} alt="HALAL SERVICES CERTIFICACIÓN — حلال" width={1254} height={1254} />
             </div>
             <div className="eyebrow text-gold mt-5">HALAL SERVICES · {t.eyebrow}</div>
             <h1>{t.heroTitle[0]} <em>{t.heroTitle[1]}</em></h1>
@@ -421,7 +421,7 @@ export function Home({ lang }: { lang: Lang }) {
       <section className="section halal-band">
         <div className="container-nour halal-layout">
           <div className="halal-symbol">
-            <img className="halal-band-photo" src={halalCertificationStamp.url} alt="Sello de HALAL SERVICES GLOBAL" width={1254} height={1254} loading="lazy" />
+            <img className="halal-band-photo" src={halalCertificationStamp.url} alt="Sello de HALAL SERVICES CERTIFICACIÓN" width={1254} height={1254} loading="lazy" />
           </div>
           <div className="halal-copy">
             <span className="eyebrow text-gold">{t.valueTag}</span>
