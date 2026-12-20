@@ -31,7 +31,7 @@ import beefCuts from '@/assets/beef-cuts.jpg';
 import lambCuts from '@/assets/lamb-cuts.jpg';
 import chickenCuts from '@/assets/chicken-cuts.jpg';
 import burgersMince from '@/assets/burgers-mince-sausages-nuggets.jpg';
-import halalCertificationStamp from '@/assets/halal-services-certificacion-tampon.png.asset.json';
+import halalCertificationStamp from '@/assets/halal-services-certificacion-tampon-corregido.png.asset.json';
 import certificationMeatInspection from '@/assets/certification-meat-inspection.jpeg.asset.json';
 
 const certificationPhotos = [
