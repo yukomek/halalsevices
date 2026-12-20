@@ -19,7 +19,7 @@ import { CertificationProcessInfographic, HomeProcessSummary } from './Certifica
 import { CertificationAssistant } from './CertificationAssistant';
 import { CertificationConditions } from './CertificationConditions';
 import halalServicesLogo from '@/assets/halal-services-logo.png.asset.json';
-import halalServicesBlueSeal from '@/assets/halal-services-certificacion-bordado.png.asset.json';
+import halalServicesBlueSeal from '@/assets/halal-services-control-hcs-bordado.png.asset.json';
 import inspectorHero from '@/assets/inspector-hero.jpg';
 import inspectorAudit from '@/assets/inspector-audit.jpg';
 import inspectorFacility from '@/assets/inspector-facility.jpg';
@@ -312,7 +312,7 @@ export function Home({ lang }: { lang: Lang }) {
         <div className="container-nour hero-split-grid fade-in">
           <div className="hero-split-copy">
             <div className="hero-seal-row">
-              <img className="hero-seal-logo" src={halalServicesBlueSeal.url} alt="HALAL SERVICES CERTIFICACIÓN — حلال" width={1254} height={1254} />
+              <img className="hero-seal-logo" src={halalServicesBlueSeal.url} alt="HALAL SERVICES CONTROL — HCS — حلال" width={1254} height={1254} />
             </div>
             <div className="eyebrow text-gold mt-5">HALAL SERVICES · {t.eyebrow}</div>
             <h1>{t.heroTitle[0]} <em>{t.heroTitle[1]}</em></h1>
