@@ -86,7 +86,7 @@ export function Logo() {
       </svg>
       <div>
         <div className="brand-name">HALAL</div>
-        <div className="brand-sub">SERVICES CERTIFICACIÓN</div>
+        <div className="brand-sub">SERVICES CONTROL</div>
       </div>
     </div>
   );
