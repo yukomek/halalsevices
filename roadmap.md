@@ -9,3 +9,4 @@
 - [x] Adaptar el sello de portada al estilo bordado de la nueva referencia, conservando el sello actual y sus iconos.
 
 - [x] Sustituir «Global» por «Certificación» en logo y sellos, conservando las versiones anteriores y comprobando ordenador y móvil.
+- [x] Colocar HSC y CONTROL en los sellos superior e inferior de Inicio; comprobar ambos en ordenador, tableta y móvil en ES/FR/EN.
